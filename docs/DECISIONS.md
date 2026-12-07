@@ -1,4 +1,6 @@
-# Foundation decisions
+# Architecture decisions
+
+The product owner subsequently approved a searchable catalogue and guitar reader. The original static study and internal showcase have been superseded by three authored songs, a focused transposition model and standard-tuning guitar diagrams. The table below records the initial foundation decisions.
 
 | Decision                                       | Alternatives considered                                                | Reason and cost                                                                                                                                                                                                        |
 | ---------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

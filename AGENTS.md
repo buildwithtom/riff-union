@@ -4,7 +4,9 @@ Read the applicable instructions and relevant documents in `docs/` before editin
 
 ## Product and scope
 
-Build a mobile-first, accessible music product for Malayalam and English audiences. Prioritize accurate musical information, original editorial design and musician workflows. Play is the first module. Obtain review of the current milestone before proceeding down the [roadmap](docs/ROADMAP.md). Present only working actions and clearly label original demonstration content.
+Build a mobile-first, accessible music product for Malayalam and English audiences. Prioritize accurate musical information, clear, compact song discovery and musician workflows. Play is the first module. Obtain review of the current milestone before proceeding down the [roadmap](docs/ROADMAP.md). Present only working actions and clearly label original demonstration content.
+
+The public entry point is a searchable song library. Build musician-facing workflows with real content, usable touch targets and working controls. Keep design specifications and milestone explanations in repository documentation. Song pages pair lyric cues with instrument-independent chords and derive guitar diagrams from verified voicings.
 
 ## Mobile-first development is permanent
 

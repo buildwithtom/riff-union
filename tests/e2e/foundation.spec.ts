@@ -1,152 +1,187 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import type { Page } from "@playwright/test";
 
-async function expectReflow(page: Page) {
-  await page.evaluate(() => document.fonts.ready);
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth),
-  ).toBeLessThanOrEqual(
-    await page.evaluate(() => document.documentElement.clientWidth),
-  );
-}
+const reader = "/songs/after-the-rain/";
+const darkMode = { name: "Dark mode", exact: true };
 
-test("the practice sheet and specimen are reachable with a keyboard", async ({
+test("search by artist and title, combine language filters and open a result by keyboard", async ({
   page,
   browserName,
 }) => {
-  // macOS WebKit's default Option-Tab cycle includes links as well as form controls.
-  const nextLink =
+  await page.goto("/");
+  const tab =
     browserName === "webkit" && process.platform === "darwin"
       ? "Alt+Tab"
       : "Tab";
-  await page.goto("/");
-  const skip = page.getByRole("link", { name: "Skip to content" });
-  await page.keyboard.press(nextLink);
-  await expect(skip).toBeFocused();
+  await page.keyboard.press(tab);
+  await expect(
+    page.getByRole("link", { name: "Skip to content" }),
+  ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
-  await page.keyboard.press(nextLink);
-  const read = page.getByRole("link", { name: "Read the practice sheet" });
-  await expect(read).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#practice$/);
-  await expect(
-    page
-      .getByRole("list", { name: "Four-bar chord progression" })
-      .getByRole("listitem"),
-  ).toHaveCount(4);
+  const search = page.getByRole("searchbox");
+  await search.fill("Riff Union");
+  const songs = page.getByRole("list", { name: "Songs" });
+  await expect(songs.getByRole("link")).toHaveCount(3);
+  await page.getByRole("button", { name: "Malayalam", exact: true }).click();
+  await expect(songs.getByRole("link")).toHaveCount(1);
+  for (const query of ["കടൽക്കാറ്റ്", "Kadal Kaattu"]) {
+    await search.fill(query);
+    await expect(songs.getByRole("link")).toHaveAttribute(
+      "href",
+      "/songs/kadalkkaattu/",
+    );
+  }
+  await search.fill("porch");
+  await expect(page.getByRole("link", { name: /Porch Light/i })).toHaveCount(0);
   await page
-    .getByRole("navigation", { name: "Primary" })
-    .getByRole("link", { name: "Design system" })
+    .getByRole("button", { name: "All languages", exact: true })
     .click();
-  await expect(page).toHaveTitle("Design system | Riff Union");
+  const result = page.getByRole("link", { name: /Porch Light/i });
+  await result.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/songs\/porch-light\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    /Porch Light/i,
+  );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,
   );
-  await page.getByRole("link", { name: "Open the practice study" }).click();
-  await expect(page).toHaveURL(/\/#practice$/);
 });
 
-test("theme selection persists across reloads and responds to system changes", async ({
+test("appearance follows stored system preference, toggles and survives delayed hydration in a second tab", async ({
   page,
   context,
 }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  const theme = page.getByRole("combobox", { name: "Theme" });
-  const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-theme", "union-press");
-  await expect(theme).toBeEnabled();
-  // Native select type-ahead works across desktop and touch emulation.
-  await theme.press("d");
-  await expect(theme).toHaveValue("dark-performance");
+  await page.evaluate(() => localStorage.setItem("riff-union.theme", "system"));
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "dark-performance");
-  await expect(theme).toHaveValue("dark-performance");
+  const button = page.getByRole("button", darkMode);
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(button).toHaveAttribute("aria-pressed", "false");
   const second = await context.newPage();
-  // Hold hydration so the storage event happens between bootstrap and subscription.
+  await second.emulateMedia({ colorScheme: "light" });
   const hydration = Promise.withResolvers<void>();
   await second.route("**/_next/static/**/*.js", async (route) => {
     await hydration.promise;
     await route.continue();
   });
-  await second.goto("/design-system/", { waitUntil: "commit" });
+  await second.goto(reader, { waitUntil: "commit" });
   await expect(second.locator("html")).toHaveAttribute(
     "data-theme",
-    "dark-performance",
+    "union-press",
   );
-  await theme.selectOption("system");
+  await button.press("Space");
   hydration.resolve();
-  await expect(second.getByRole("combobox", { name: "Theme" })).toHaveValue(
-    "system",
+  await expect(second.getByRole("button", darkMode)).toHaveAttribute(
+    "aria-pressed",
+    "true",
   );
-  await expect(html).toHaveAttribute("data-theme", "dark-performance");
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(html).toHaveAttribute("data-theme", "union-press");
-  await expect(theme).toHaveValue("system");
+  await page.reload();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
 });
-
-test("a saved palette and readable practice sheet render before React loads", async ({
+test("saved theme and song content appear before hydration", async ({
   page,
 }) => {
   await page.addInitScript(() =>
     localStorage.setItem("riff-union.theme", "dark-performance"),
   );
   await page.route("**/_next/static/**/*.js", (route) => route.abort());
-  await page.goto("/");
+  await page.goto(reader);
   await expect(page.locator("html")).toHaveAttribute(
     "data-theme",
     "dark-performance",
   );
-  await expect(
-    page.getByRole("heading", { name: "After the rain" }),
-  ).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Theme" })).toBeDisabled();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    /After the Rain/i,
+  );
   await expect(page.getByRole("main")).toHaveCSS("color", "rgb(245, 240, 230)");
 });
-
-test("theme selection still works when the browser denies storage", async ({
-  page,
-}) => {
+test("appearance works when storage is blocked", async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(window, "localStorage", {
       get() {
-        throw new DOMException("Storage blocked", "SecurityError");
+        throw new DOMException("Blocked", "SecurityError");
       },
     }),
   );
   await page.goto("/");
-  const theme = page.getByRole("combobox", { name: "Theme" });
-  await theme.selectOption("dark-performance");
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-theme",
-    "dark-performance",
-  );
+  const button = page.getByRole("button", darkMode);
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
   await page.reload();
-  await expect(theme).toHaveValue("union-press");
+  await expect(button).toHaveAttribute("aria-pressed", "false");
 });
-
-for (const route of ["/", "/design-system/"]) {
-  test(`both palettes reflow and pass automated accessibility checks at ${route}`, async ({
-    page,
-  }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    page.on("console", (message) => {
-      if (message.type() === "error") errors.push(message.text());
-    });
-    await page.goto(route);
-    for (const theme of ["union-press", "dark-performance"]) {
-      await page.getByRole("combobox", { name: "Theme" }).selectOption(theme);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      await expectReflow(page);
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
-      expect(results.violations).toEqual([]);
-    }
-    expect(errors).toEqual([]);
-  });
+test("transpose, inspect a fingering, autoscroll and return from performance mode", async ({
+  page,
+}) => {
+  await page.goto(reader);
+  const key = page.getByLabel("Current key");
+  const initial = await key.innerText();
+  await page.getByRole("button", { name: "Transpose up a semitone" }).click();
+  await expect(key).toHaveText("Ab");
+  await expect(
+    page
+      .getByRole("button", { name: "Show Abmaj7 guitar chord", exact: true })
+      .first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Transpose down a semitone" }).click();
+  await expect(key).toHaveText(initial);
+  const chord = page
+    .getByRole("button", { name: /Show .+ guitar chord/i })
+    .first();
+  await chord.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("heading")).toHaveText("Gmaj7 guitar chord");
+  await expect(dialog.locator("svg")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Performance mode", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Exit performance mode", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Start autoscroll" }).click();
+  const before = await page.evaluate(() => window.scrollY);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(before);
+  await page.getByRole("button", { name: "Stop autoscroll" }).click();
+  await expect(
+    page.getByRole("button", { name: "Start autoscroll" }),
+  ).toBeVisible();
+});
+for (const route of ["/", reader]) {
+  test(
+    "both themes reflow and pass accessibility checks at " + route,
+    async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+      await page.goto(route);
+      for (const mode of ["union-press", "dark-performance"]) {
+        if (mode === "dark-performance")
+          await page.getByRole("button", darkMode).click();
+        await expect(page.locator("html")).toHaveAttribute("data-theme", mode);
+        await page.evaluate(() => document.fonts.ready);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(
+          await page.evaluate(() => document.documentElement.clientWidth),
+        );
+        const result = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        expect(result.violations).toEqual([]);
+      }
+      expect(errors).toEqual([]);
+    },
+  );
 }

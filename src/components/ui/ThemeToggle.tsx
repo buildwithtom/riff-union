@@ -29,7 +29,10 @@ function applyPreference(preference: ThemePreference) {
 
 function subscribe(onChange: () => void) {
   const media = window.matchMedia(DARK_QUERY);
-  const onSystemChange = () => applyPreference(currentPreference());
+  const onSystemChange = () => {
+    applyPreference(currentPreference());
+    onChange();
+  };
   const onStorage = (event: StorageEvent) => {
     if (event.key !== null && event.key !== THEME_STORAGE_KEY) return;
     if (event.storageArea !== window.localStorage) return;
@@ -69,58 +72,48 @@ function choosePreference(preference: ThemePreference) {
   window.dispatchEvent(new Event(THEME_EVENT));
 }
 
-export function ThemeSelect() {
-  const preference = useSyncExternalStore<ThemePreference | null>(
+function currentDarkMode() {
+  return document.documentElement.dataset.theme === "dark-performance";
+}
+
+export function ThemeToggle() {
+  const isDark = useSyncExternalStore<boolean | null>(
     subscribe,
-    currentPreference,
+    currentDarkMode,
     initialPreference,
   );
   return (
-    <label className={styles.theme}>
+    <button
+      className={styles.theme}
+      type="button"
+      aria-label="Dark mode"
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={isDark ?? false}
+      disabled={isDark === null}
+      onClick={() =>
+        choosePreference(isDark ? "union-press" : "dark-performance")
+      }
+    >
       <svg
-        className={styles.themeIcon}
-        aria-hidden="true"
-        width="18"
-        height="18"
         viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      >
-        <circle cx="12" cy="12" r="8.25" />
-        <path
-          d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z"
-          fill="currentColor"
-          stroke="none"
-        />
-      </svg>
-      <span className={styles.compactLabel} aria-hidden="true">
-        Theme
-      </span>
-      <select
-        aria-label="Theme"
-        disabled={preference === null}
-        value={preference ?? "union-press"}
-        onChange={(event) =>
-          choosePreference(parseThemePreference(event.target.value))
-        }
-      >
-        <option value="union-press">Union Press</option>
-        <option value="dark-performance">Dark Performance</option>
-        <option value="system">System</option>
-      </select>
-      <svg
-        className={styles.chevron}
+        width="21"
+        height="21"
         aria-hidden="true"
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       >
-        <path d="m2 4 4 4 4-4" />
+        <path
+          className={styles.moon}
+          d="M20.3 14A8.6 8.6 0 0 1 10 3.7a8.7 8.7 0 1 0 10.3 10.3Z"
+        />
+        <g className={styles.sun}>
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5" />
+        </g>
       </svg>
-    </label>
+    </button>
   );
 }

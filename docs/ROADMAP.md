@@ -1,6 +1,6 @@
 # Product roadmap
 
-Review and approve each milestone before beginning the next. Milestone 01 is the current review scope. All subsequent milestones describe intended work.
+Review and approve each milestone before beginning the next. The owner accepted the engineering foundation and authorized an overlapping prototype of discovery, transposition, guitar diagrams and the song workspace. Its review scope is three original songs, language and artist search, and a mobile guitar reader. Future milestones below describe the broader platform.
 
 | Milestone                  | Acceptance criteria                                                                                                                                                                                                                                                                                                                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

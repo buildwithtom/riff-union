@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { publicOrigin } from "./publication";
 
-const title = "Riff Union — United by music.";
+const title = "Song library | Riff Union";
 const description =
-  "An independent field guide for musicians. Explore an original four-bar practice study from Riff Union Play.";
+  "Browse English and Malayalam songs, find guitar chords and transpose arrangements for practice.";
 export const homeMetadata: Metadata = {
   title: { absolute: title },
   description,

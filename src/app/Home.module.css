@@ -1,60 +1,13 @@
-.hero {
-  box-sizing: border-box;
-  max-width: var(--layout-wide);
+.library {
+  width: 100%;
+  max-width: var(--layout-library);
   margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: center;
-  padding-block: var(--section-space);
+  padding-block: var(--section-space)
+    calc(var(--section-space) + var(--safe-bottom));
   padding-inline: var(--page-inset-left) var(--page-inset-right);
 }
-.intro {
-  min-width: 0;
-}
-.intro h1 {
-  font-family: var(--font-display);
-  font-size: var(--font-size-masthead);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-masthead);
+.library h1 {
+  font: var(--weight-bold) var(--font-size-masthead)/var(--leading-masthead)
+    var(--font-display);
   letter-spacing: var(--tracking-display);
-  margin: var(--space-5) 0;
-}
-.intro h1 em {
-  color: var(--color-brand);
-  font-weight: inherit;
-}
-.lede {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-lead);
-  line-height: var(--leading-body);
-  max-width: 44ch;
-  margin: var(--space-6) 0;
-}
-.plate {
-  margin: 0;
-  min-width: 0;
-}
-.printFrame {
-  border: var(--border-width) solid var(--color-art-ink);
-}
-.plate figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-  font: var(--weight-medium) var(--font-size-label)/var(--leading-body)
-    var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
-  color: var(--color-text-muted);
-}
-@media (min-width: 48rem) {
-  .hero {
-    grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
-    gap: clamp(var(--space-6), 5vw, var(--space-16));
-  }
-  .lede {
-    max-width: 36ch;
-  }
 }

@@ -1,14 +1,18 @@
 # Content rights and publication
 
-Milestone 01 uses an original practice exercise. The initial source of truth is the reviewed repository. Keep commercial song catalogues and third-party transcriptions out of development fixtures, screenshots, tests and search indexes.
+The functional prototype contains three original Riff Union lead sheets. Each lyric, chord alignment and arrangement was written for this repository with Codex assistance. The source material is the [versioned song collection](../src/data/songs.ts). No third-party composition, lyric, transcription, recording or sample was used.
 
-## Foundation inventory
+## Prototype inventory · 8 December 2026
 
-| Material                         | Provenance and scope                                                                                                                                                               |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| “After the rain”                 | Original four-bar practice study authored for this repository. Gmaj7, Em7, Cadd9 and Dsus4 resolving to D illustrate reading changes in G major. The display is a static exercise. |
-| Brand mark and guitar print      | Original graphics drawn for Riff Union and stored in the repository.                                                                                                               |
-| Fraunces and Noto Sans Malayalam | Locally served font subsets with their upstream SIL OFL notices. See the [design system](DESIGN_SYSTEM.md).                                                                        |
+| Work                                    | Source and credit            | Material included                                                                                                   |
+| --------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| After the Rain                          | Riff Union, `after-the-rain` | New English lyrics set to the foundation's original four-bar G-major study. The final bar resolves Dsus4 to D.      |
+| കടൽക്കാറ്റ് (Kadalkkaattu)                 | Riff Union, `kadalkkaattu`   | New Malayalam lyric and D-major guitar arrangement. Romanized title variants support discovery.                     |
+| Porch Light                             | Riff Union, `porch-light`    | New English lyric and C-major guitar arrangement in triple meter.                                                   |
+| Wordmark and interface marks            | Riff Union                   | Project-authored visual assets.                                                                                     |
+| Instrument Sans and Noto Sans Malayalam | SIL Open Font License 1.1    | Local subsets with the copyright and licence notices in `public/fonts/`. See the [design system](DESIGN_SYSTEM.md). |
+
+These records document origin for prototype use. Public release requires the owner's editorial and rights review. Keep commercial catalogues and third-party transcriptions out of development fixtures, screenshots, tests and search indexes.
 
 ## Accepted material
 

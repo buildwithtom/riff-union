@@ -1,5 +1,11 @@
 # Changelog
 
+## Song discovery and guitar reader · 2026-12-08
+
+- Replaced the editorial homepage and showcase with song and artist search, language filters and original English and Malayalam songs.
+- Added a static route per guitar arrangement, lyric-aligned chords, transposition, fingering diagrams, autoscroll and performance mode.
+- Simplified appearance switching to one persistent icon button and revised the typography for reading and playing.
+
 ## 0.1.0 · 2026-12-07
 
 - Established the local Riff Union Play foundation with Next.js static export and a strict TypeScript build.

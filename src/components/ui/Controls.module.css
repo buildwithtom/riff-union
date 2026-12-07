@@ -1,59 +1,27 @@
 .theme {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-text-primary);
-  max-width: 100%;
-  width: 6.6rem;
-}
-.theme select {
-  appearance: none;
-  width: 100%;
-  min-height: var(--target-size);
-  padding: var(--space-2) var(--space-7) var(--space-2) var(--space-8);
-  border: var(--border-width) solid var(--color-border-control);
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-body);
-  font-weight: var(--weight-semibold);
-  color: transparent;
+  display: inline-grid;
+  place-items: center;
+  width: var(--target-size);
+  height: var(--target-size);
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-round);
   cursor: pointer;
-  background: var(--color-background);
 }
-.themeIcon,
-.chevron {
-  pointer-events: none;
-  position: absolute;
-}
-.themeIcon {
-  left: var(--space-2);
-}
-.chevron {
-  right: var(--space-2);
-}
-.theme:hover select {
-  border-color: var(--color-text-primary);
-}
-.theme select option {
+.theme:hover {
   color: var(--color-text-primary);
-  background: var(--color-background);
+  background: var(--color-surface);
 }
-.compactLabel {
-  position: absolute;
-  inset-inline-start: var(--space-8);
-  pointer-events: none;
-  font-size: var(--font-size-small);
-  font-weight: var(--weight-semibold);
+.sun {
+  display: none;
 }
-@media (min-width: 25rem) {
-  .theme {
-    width: auto;
-  }
-  .theme select {
-    color: inherit;
-  }
-  .compactLabel {
-    display: none;
-  }
+:global(html[data-theme="dark-performance"]) .sun {
+  display: inline;
+}
+:global(html[data-theme="dark-performance"]) .moon {
+  display: none;
 }
 .action {
   display: inline-flex;
