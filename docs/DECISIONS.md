@@ -1,0 +1,25 @@
+# Foundation decisions
+
+| Decision                                       | Alternatives considered                                                | Reason and cost                                                                                                                                                                                                        |
+| ---------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One App Router application with static export  | Server-render every request, client-only SPA, separate module services | Build-time HTML gives readers and crawlers a complete page and keeps runtime hosting simple. New published material requires another build. Request-time personalization will require a deliberate runtime transition. |
+| Run CI on Node 24 LTS and pin pnpm             | Current-only Node releases and floating tooling                        | A supported runtime line and committed lockfile give reviewers a common installation target. Review patches and lockfile changes together. [Node release schedule](https://nodejs.org/en/about/previous-releases)      |
+| CSS Modules and semantic custom properties     | CSS-in-JS, a third-party design system                                 | Scoped component rules and shared tokens keep rebranding inexpensive. Engineers must maintain the token contract and test both appearances.                                                                            |
+| Local, pre-paint theme selection               | Request-time theme cookies or a post-hydration switch                  | A static export can honor a returning user's selection before content paints. Storage can be unavailable and a user's choice can then last only for the current page session.                                          |
+| Two local webfont subsets and OS UI/mono fonts | A remote font service, system-only display type, a full font suite     | The display face establishes the brand and Malayalam coverage is predictable. Two font assets add transfer cost on pages that use them and require licence notices.                                                    |
+| Fixed original music exercise                  | Recognizable commercial songs or an early theory engine                | A small practice sheet lets musicians evaluate readability with minimal legal and technical overhead. Interactive transposition and verified voicings need domain tests in later milestones.                           |
+| Release-gated metadata                         | Index every build or hardcode a speculative domain                     | Local builds stay out of indexes. An approved public origin enables correct canonical URLs. The showcase remains an internal reference even if the export is hosted.                                                   |
+
+## Mobile layout contract
+
+Start at 320 CSS pixels and expand when content has sufficient room. A base stack with minimum-width enhancements lets the same HTML support touch, external keyboards, short landscape sessions and wide workspaces. Device-specific pages would duplicate navigation and practice content. Fluid type, safe-area gutters and dynamic viewport height support a range of hardware within one shell. Playwright profiles make checks repeatable in CI. Real iOS and Android hardware remains part of release validation.
+
+## Revisit triggers
+
+### Compiler and lint compatibility
+
+TypeScript 6.0.3 falls inside the supported range of typescript-eslint 8.74.0. The registry's newer TypeScript 7 release falls outside it. ESLint 10 runs the official Next.js Core Web Vitals plugin, React Hooks rules, JavaScript recommended rules and typescript-eslint directly. This keeps development on a supported ESLint release while the React and JSX accessibility plugins bundled by the full Next preset still declare ESLint 9 peer ranges. The browser suite checks the rendered interface with axe. Recheck package peer ranges during toolchain upgrades. [Next.js ESLint configuration](https://nextjs.org/docs/app/api-reference/config/eslint) · [typescript-eslint dependency versions](https://typescript-eslint.io/users/dependency-versions/)
+
+### Hosting costs
+
+Reconsider static export when authenticated server reads or rapidly changing publication state become necessary. Measure new dependencies on the routes that need them. Bring licensing, recurring costs, expected growth and vendor dependency to review before adopting a hosted service. The foundation has no provisioned cloud resources or paid APIs. Local development uses existing hardware. CI usage and eventual hosting or domains depend on the owner's plan and traffic.
