@@ -48,3 +48,4 @@ Local builds and previews block indexing. For an approved public release only, s
 Read [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [decisions](docs/DECISIONS.md) and [content policy](docs/CONTENT_POLICY.md) before extending the application. The [changelog](CHANGELOG.md) records delivered features.
 
 The only direct production packages are Next.js, React and React DOM (MIT). Development tooling includes TypeScript and Playwright (Apache-2.0), Vitest, ESLint, Prettier and pnpm (MIT), and the axe Playwright integration (MPL-2.0). Fontsource 5.3.1 supplied the two unmodified variable WOFF2 subsets. Their OFL notices ship beside them in [public/fonts](public/fonts/). Package licences remain available with frozen installations.
+# riff-union
