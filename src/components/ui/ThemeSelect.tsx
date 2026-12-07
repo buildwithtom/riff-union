@@ -41,7 +41,17 @@ function subscribe(onChange: () => void) {
   media.addEventListener("change", onSystemChange);
   window.addEventListener("storage", onStorage);
   window.addEventListener(THEME_EVENT, onChange);
-  onSystemChange();
+  // A different tab may have saved a choice after the pre-paint script ran
+  // and before React attached the storage listener.
+  let preference = currentPreference();
+  try {
+    preference = parseThemePreference(
+      window.localStorage.getItem(THEME_STORAGE_KEY),
+    );
+  } catch {
+    // Browsers with blocked storage keep using the current document preference.
+  }
+  applyPreference(preference);
   return () => {
     media.removeEventListener("change", onSystemChange);
     window.removeEventListener("storage", onStorage);
