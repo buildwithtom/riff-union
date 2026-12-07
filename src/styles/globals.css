@@ -1,0 +1,87 @@
+@import "./tokens.css";
+@import "./themes/union-press.css";
+@import "./themes/performance.css";
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Malayalam";
+  src: url("/fonts/noto-sans-malayalam.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  inset-inline-start: var(--space-3);
+  inset-block-start: var(--space-3);
+  transform: translateY(calc(-100% - var(--space-6)));
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font: var(--weight-normal) var(--font-size-body)/var(--leading-body)
+    var(--font-ui);
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+body {
+  min-width: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+svg,
+img {
+  max-width: 100%;
+}
+::selection {
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+}
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-gap);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+  }
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}

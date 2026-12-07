@@ -1,0 +1,18 @@
+:root[data-theme="dark-performance"] {
+  color-scheme: dark;
+  --color-background: #191a17;
+  --color-surface: #292b25;
+  --color-surface-elevated: #34372f;
+  --color-text-primary: #f5f0e6;
+  --color-text-secondary: #d6d0c4;
+  --color-text-muted: #b3aea2;
+  --color-border: #55564c;
+  --color-border-control: #8c8c7d;
+  --color-brand: #ff775e;
+  --color-action-hover: #ff9b83;
+  --color-action-primary-text: #191a17;
+  --color-success: #90c99c;
+  --color-warning: #e4be6f;
+  --color-danger: #ff9585;
+  --color-shadow: rgb(0 0 0 / 24%);
+}

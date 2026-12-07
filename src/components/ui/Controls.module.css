@@ -1,0 +1,83 @@
+.theme {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-primary);
+  max-width: 100%;
+}
+.theme select {
+  appearance: none;
+  width: 100%;
+  min-height: var(--target-size);
+  padding: var(--space-2) var(--space-7) var(--space-2) var(--space-8);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+  color: inherit;
+  cursor: pointer;
+  background: var(--color-background);
+}
+.themeIcon,
+.chevron {
+  pointer-events: none;
+  position: absolute;
+}
+.themeIcon {
+  left: var(--space-2);
+}
+.chevron {
+  right: var(--space-2);
+}
+.theme:hover select {
+  border-color: var(--color-text-primary);
+}
+.compactLabel {
+  display: none;
+}
+@media (max-width: 24rem) {
+  .theme {
+    width: 6.6rem;
+  }
+  .theme select {
+    color: transparent;
+  }
+  .theme select option {
+    color: var(--color-text-primary);
+    background: var(--color-background);
+  }
+  .compactLabel {
+    display: block;
+    position: absolute;
+    inset-inline-start: var(--space-8);
+    pointer-events: none;
+    font-size: var(--font-size-small);
+    font-weight: var(--weight-semibold);
+  }
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-control);
+  color: var(--color-action-primary-text);
+  background: var(--color-action-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.action:hover {
+  background: var(--color-action-hover);
+}
+.label {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}

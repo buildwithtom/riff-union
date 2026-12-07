@@ -1,0 +1,108 @@
+.sheet {
+  max-width: var(--layout-wide);
+  margin-inline: auto;
+  padding: var(--space-16) var(--space-gutter);
+}
+.intro {
+  max-width: var(--layout-reading);
+  margin-bottom: var(--space-12);
+}
+.intro h1 {
+  margin: var(--space-3) 0 var(--space-5);
+  font: var(--weight-medium) var(--font-size-display)/var(--leading-display)
+    var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+.intro > p:last-child {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lead);
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.75fr);
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+  border-top: var(--border-rule);
+}
+.spread h2 {
+  font: var(--weight-medium) var(--font-size-heading)/var(--leading-heading)
+    var(--font-display);
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.swatches li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+.swatches code,
+.typeList dt {
+  color: var(--color-text-muted);
+  font: var(--font-size-label)/var(--leading-body) var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.swatch {
+  aspect-ratio: 1.6;
+  border: var(--border-rule);
+  margin-bottom: var(--space-2);
+}
+.canvas {
+  background: var(--color-background);
+}
+.surface {
+  background: var(--color-surface);
+}
+.ink {
+  background: var(--color-text-primary);
+}
+.accent {
+  background: var(--color-brand);
+}
+.typeList {
+  margin: 0;
+}
+.typeList > div {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: baseline;
+}
+.typeList > div + div {
+  border-top: var(--border-rule);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+}
+.typeList dd {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--font-size-lead);
+}
+.typeList .display {
+  font: var(--weight-medium) var(--font-size-heading)/var(--leading-heading)
+    var(--font-display);
+}
+.notation {
+  font-family: var(--font-mono);
+}
+.interaction p {
+  color: var(--color-text-muted);
+  margin-top: var(--space-3);
+}
+@media (max-width: 48rem) {
+  .sheet {
+    padding-block: var(--space-10);
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
