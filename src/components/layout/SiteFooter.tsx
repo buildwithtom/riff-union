@@ -8,7 +8,11 @@ export function SiteFooter() {
       <div className={styles.footerInner}>
         <Brand />
         <span className={styles.tagline}>United by music.</span>
-        <Link className={styles.footerLink} href="/design-system/">
+        <Link
+          prefetch={false}
+          className={styles.footerLink}
+          href="/design-system/"
+        >
           Design system <span aria-hidden="true">↗</span>
         </Link>
       </div>

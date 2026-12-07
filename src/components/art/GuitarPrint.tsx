@@ -257,7 +257,13 @@ export function GuitarPrint() {
       >
         <path d="M17 31V17h14m578 0h14v14m0 358v14h-14M31 403H17v-14" />
       </g>
-      <rect width="640" height="420" filter="url(#press-grain)" opacity=".12" />
+      <rect
+        className={styles.grain}
+        width="640"
+        height="420"
+        filter="url(#press-grain)"
+        opacity=".12"
+      />
     </svg>
   );
 }

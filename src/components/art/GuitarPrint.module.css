@@ -4,3 +4,12 @@
   height: auto;
   background: var(--color-art-accent);
 }
+/* Small screens retain the woodcut detail without a full-plate noise filter. */
+.grain {
+  display: none;
+}
+@media (min-width: 50rem) and (hover: hover) {
+  .grain {
+    display: inline;
+  }
+}

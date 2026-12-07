@@ -8,13 +8,15 @@ export function SiteHeader() {
     <header className={styles.header}>
       <div className={styles.headerInner}>
         <Brand />
-        <nav className={styles.nav} aria-label="Primary">
-          <Link href="/#practice">Practice sheet</Link>
-          <Link href="/design-system/">Design system</Link>
-        </nav>
         <div className={styles.theme}>
           <ThemeSelect />
         </div>
+        <nav className={styles.nav} aria-label="Primary">
+          <Link href="/#practice">Practice sheet</Link>
+          <Link prefetch={false} href="/design-system/">
+            Design system
+          </Link>
+        </nav>
       </div>
     </header>
   );

@@ -1,7 +1,8 @@
 .sheet {
   max-width: var(--layout-wide);
   margin-inline: auto;
-  padding: var(--space-16) var(--space-gutter);
+  padding-block: var(--section-space);
+  padding-inline: var(--page-inset-left) var(--page-inset-right);
 }
 .intro {
   max-width: var(--layout-reading);
@@ -19,8 +20,8 @@
 }
 .spread {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.75fr);
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
   padding-block: var(--space-8);
   border-top: var(--border-rule);
 }
@@ -30,7 +31,7 @@
 }
 .swatches {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
   list-style: none;
   padding: 0;
@@ -94,15 +95,12 @@
   color: var(--color-text-muted);
   margin-top: var(--space-3);
 }
-@media (max-width: 48rem) {
-  .sheet {
-    padding-block: var(--space-10);
-  }
+@media (min-width: 50rem) {
   .spread {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.75fr);
+    gap: var(--space-8);
   }
   .swatches {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -4,6 +4,7 @@
   align-items: center;
   color: var(--color-text-primary);
   max-width: 100%;
+  width: 6.6rem;
 }
 .theme select {
   appearance: none;
@@ -12,9 +13,9 @@
   padding: var(--space-2) var(--space-7) var(--space-2) var(--space-8);
   border: var(--border-width) solid var(--color-border-control);
   border-radius: var(--radius-control);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-body);
   font-weight: var(--weight-semibold);
-  color: inherit;
+  color: transparent;
   cursor: pointer;
   background: var(--color-background);
 }
@@ -32,27 +33,26 @@
 .theme:hover select {
   border-color: var(--color-text-primary);
 }
-.compactLabel {
-  display: none;
+.theme select option {
+  color: var(--color-text-primary);
+  background: var(--color-background);
 }
-@media (max-width: 24rem) {
+.compactLabel {
+  position: absolute;
+  inset-inline-start: var(--space-8);
+  pointer-events: none;
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+}
+@media (min-width: 25rem) {
   .theme {
-    width: 6.6rem;
+    width: auto;
   }
   .theme select {
-    color: transparent;
-  }
-  .theme select option {
-    color: var(--color-text-primary);
-    background: var(--color-background);
+    color: inherit;
   }
   .compactLabel {
-    display: block;
-    position: absolute;
-    inset-inline-start: var(--space-8);
-    pointer-events: none;
-    font-size: var(--font-size-small);
-    font-weight: var(--weight-semibold);
+    display: none;
   }
 }
 .action {
