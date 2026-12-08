@@ -61,10 +61,6 @@
   color: var(--color-background);
   border-color: var(--color-text-primary);
 }
-.filters button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
 .results {
   margin-top: var(--space-8);
 }
@@ -108,10 +104,6 @@
   row-gap: var(--space-1);
   padding-block: var(--space-4);
   text-decoration: none;
-}
-.song:hover .title {
-  color: var(--color-brand);
-  text-decoration: underline;
 }
 .key {
   grid-area: key;
@@ -209,5 +201,23 @@
   }
   .key {
     align-self: center;
+  }
+}
+
+@media (hover: hover) {
+  .filters button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .song:hover .title {
+    color: var(--color-brand);
+    text-decoration: underline;
+  }
+  .empty button:hover {
+    color: var(--color-action-hover);
+    text-decoration-thickness: 2px;
+  }
+  .searchField:hover {
+    border-color: var(--color-text-primary);
   }
 }

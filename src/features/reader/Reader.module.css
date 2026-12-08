@@ -50,10 +50,6 @@
   text-decoration: none;
   color: var(--color-text-secondary);
 }
-.back:hover {
-  color: var(--color-brand);
-  text-decoration: underline;
-}
 .mode,
 .scrollButton,
 .speed select {
@@ -61,13 +57,6 @@
   border: var(--border-width) solid var(--color-border-control);
   border-radius: var(--radius-control);
   background: var(--color-background);
-}
-.mode:hover,
-.stepper button:hover:enabled,
-.speed select:hover,
-.diagramButton:hover {
-  background: var(--color-surface);
-  border-color: var(--color-text-primary);
 }
 .songHeader {
   margin-block: var(--space-5) var(--space-6);
@@ -156,9 +145,6 @@
   background: var(--color-action-primary);
   border-color: var(--color-action-primary);
 }
-.scrollButton:hover {
-  background: var(--color-action-hover);
-}
 .speed select {
   font-size: var(--font-size-small);
 }
@@ -210,10 +196,6 @@
   text-align: start;
   font: var(--weight-bold) var(--font-size-body)/1.25 var(--font-mono);
   color: var(--color-chord-active);
-}
-.inlineChord:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 .lyric {
   overflow-wrap: anywhere;
@@ -374,6 +356,7 @@
   padding: 0;
   border: 0;
   background: transparent;
+  border-radius: var(--radius-round);
 }
 .iconButton svg {
   display: block;
@@ -392,4 +375,60 @@
   background: var(--color-action-primary);
   color: var(--color-action-primary-text);
   font-weight: var(--weight-semibold);
+}
+
+@media (hover: hover) {
+  .back:hover {
+    color: var(--color-brand);
+    text-decoration: underline;
+  }
+  .mode:hover,
+  .stepper button:hover:enabled,
+  .speed select:hover,
+  .diagramButton:hover {
+    background: var(--color-surface);
+    border-color: var(--color-text-primary);
+  }
+  .scrollButton:hover {
+    background: var(--color-action-hover);
+  }
+  .inlineChord:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .iconButton svg {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  .iconButton:hover:enabled svg {
+    transform: scale(1.08);
+  }
+  .iconButton:hover:enabled {
+    color: var(--color-brand);
+    background-color: var(--color-surface);
+  }
+  .playChord:hover:enabled {
+    background-color: var(--color-action-hover);
+  }
+  .reset:hover {
+    color: var(--color-action-hover);
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open],
+  .dialog[open]::backdrop {
+    opacity: 1;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .dialog[data-closing],
+  .dialog[data-closing]::backdrop {
+    opacity: 0;
+  }
 }

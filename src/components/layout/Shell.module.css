@@ -36,3 +36,9 @@
     padding-block: var(--space-3);
   }
 }
+
+@media (hover: hover) {
+  .brand:hover {
+    color: var(--color-brand);
+  }
+}

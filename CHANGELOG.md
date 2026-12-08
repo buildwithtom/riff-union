@@ -1,5 +1,7 @@
 # Changelog
 
+- Added hover feedback across the library and reader, and a reduced-motion-aware fade when the chord dialog opens and closes.
+
 - Added alternate guitar shapes and a strummed audio preview to the chord dialog, with chevrons centered beside the diagram and borderless close-icon, Escape and backdrop dismissal.
 
 ## Song discovery and guitar reader · 2026-12-08

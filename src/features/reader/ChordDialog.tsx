@@ -31,6 +31,17 @@ export function ChordDialog({
     setError("");
     setIndex((i) => Math.min(forms.length - 1, Math.max(0, i + direction)));
   }
+  async function dismiss() {
+    const element = dialog.current;
+    if (!element?.open || element.hasAttribute("data-closing")) return;
+    silence();
+    element.setAttribute("data-closing", "");
+    // Keep native modality until the fade finishes. Reduced motion closes immediately.
+    await Promise.allSettled(
+      element.getAnimations().map((effect) => effect.finished),
+    );
+    if (element.open) element.close();
+  }
   async function play() {
     silence();
     setError("");
@@ -51,6 +62,10 @@ export function ChordDialog({
       className={styles.dialog}
       aria-labelledby="chord-title"
       onClose={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        void dismiss();
+      }}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault();
@@ -66,7 +81,7 @@ export function ChordDialog({
           e.clientY < rect.top ||
           e.clientY > rect.bottom
         )
-          e.currentTarget.close();
+          void dismiss();
       }}
     >
       <div className={styles.dialogHeading}>
@@ -74,7 +89,7 @@ export function ChordDialog({
         <button
           className={styles.iconButton}
           aria-label="Close chord diagram"
-          onClick={() => dialog.current?.close()}
+          onClick={dismiss}
         >
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
             <path d="m5 5 18 18M23 5 5 23" strokeWidth="1.5" />

@@ -10,10 +10,6 @@
   border-radius: var(--radius-round);
   cursor: pointer;
 }
-.theme:hover {
-  color: var(--color-text-primary);
-  background: var(--color-surface);
-}
 .sun {
   display: none;
 }
@@ -36,10 +32,6 @@
   font-size: var(--font-size-body);
   font-weight: var(--weight-semibold);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-.action:hover {
-  background: var(--color-action-hover);
 }
 .label {
   color: var(--color-text-muted);
@@ -48,4 +40,14 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .theme:hover {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+  }
+  .action:hover {
+    background: var(--color-action-hover);
+  }
 }

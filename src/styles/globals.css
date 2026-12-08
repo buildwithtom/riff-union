@@ -93,3 +93,9 @@ img {
     scroll-behavior: auto;
   }
 }
+
+@media (hover: hover) {
+  .skip-link:hover {
+    color: var(--color-brand);
+  }
+}

@@ -43,3 +43,7 @@ Union Press is the first-visit default and Dark Performance is the internal dark
 ## Interaction review
 
 Use native controls with meaningful labels, visible focus, a bypass link and generous touch targets. Keep essential context available with reduced motion. Give meaningful illustrations text alternatives and hide redundant visual marks from assistive technology. Validate normal text at 4.5∶1, large text and meaningful UI boundaries at 3∶1, and reflow at 320 CSS pixels. Automated validation supplements keyboard, screen-reader and real-device review. [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/)
+
+## Interaction feedback
+
+Give every enabled button, icon control and link visible hover feedback inside `@media (hover: hover)`. Keep keyboard focus visible and touch actions available on the first tap. Use short, token-based transitions and honor reduced-motion preferences for dialog entry and dismissal. [CSS hover capability](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover) · [WCAG focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) · [WCAG interaction motion](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)

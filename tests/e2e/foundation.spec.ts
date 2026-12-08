@@ -230,3 +230,39 @@ for (const route of ["/", reader]) {
     },
   );
 }
+
+test("chord controls adapt feedback to pointer and motion preferences", async ({
+  page,
+}) => {
+  await page.goto(reader);
+  const chord = page
+    .getByRole("button", { name: /Show .+ guitar chord/i })
+    .first();
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Close chord diagram" });
+  const supportsHover = await page.evaluate(
+    () => matchMedia("(hover: hover)").matches,
+  );
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await chord.focus();
+    await chord.press("Enter");
+    await expect(dialog).toHaveCSS("opacity", "1");
+    if (supportsHover) {
+      await page.mouse.move(0, 0);
+      await expect(close).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await close.hover();
+      await expect(close).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    }
+    const fading = await close.evaluate((button) => {
+      const modal = button.closest("dialog")!;
+      (button as HTMLButtonElement).click();
+      return modal
+        .getAnimations()
+        .some((effect) => effect.playState === "running");
+    });
+    expect(fading).toBe(reducedMotion === "no-preference");
+    await expect(dialog).toHaveCount(0);
+    await expect(chord).toBeFocused();
+  }
+});
