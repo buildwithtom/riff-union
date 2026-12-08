@@ -10,7 +10,7 @@ The local static export contains a searchable library and three original guitar 
 
 ## Decisions and limits
 
-The catalogue uses three project-authored songs with documented provenance. Search matches titles, artists and curated Malayalam transliterations. Adding songs requires a rebuild. Chords use concert pitch, with a separate standard-tuning guitar voicing layer. The reader supports six chord qualities, transposition up or down six semitones and one fingering per chord. Autoscroll is a reading aid with three speeds and stops at the end of the sheet. Playback is the musician playing along with the displayed arrangement.
+The catalogue uses three project-authored songs with documented provenance. Search matches titles, artists and curated Malayalam transliterations. Adding songs requires a rebuild. Chords use concert pitch, with a separate standard-tuning guitar voicing layer. The reader supports six chord qualities, transposition up or down six semitones and multiple fingerings per chord. Autoscroll is a reading aid with three speeds and stops at the end of the sheet. Play chord synthesizes the selected fingering locally with Web Audio, omitting muted strings.
 
 The interface uses locally served Instrument Sans and Noto Sans Malayalam under the SIL Open Font License. The prototype adds no package dependencies or recurring services. The palettes retain their internal token definitions. A single appearance button controls the visible theme.
 

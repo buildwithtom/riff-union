@@ -1,5 +1,7 @@
 # Changelog
 
+- Added alternate guitar shapes and a strummed audio preview to the chord dialog, with arrow navigation and close-icon, Escape and backdrop dismissal.
+
 ## Song discovery and guitar reader · 2026-12-08
 
 - Replaced the editorial homepage and showcase with song and artist search, language filters and original English and Malayalam songs.

@@ -2,7 +2,7 @@
 
 The static App Router export contains the searchable library and a dedicated route for each original arrangement. Song content is authored locally and validated by domain tests. Search and language filters operate in the browser. The reader groups lyric fragments with chord events so text can wrap without losing chord placement. Transposition and guitar voicing selection live outside React. Autoscroll and reading mode are local reader interactions.
 
-Public components consume the same mobile-first semantic tokens and light/dark palettes. The bootstrap applies saved or system appearance before hydration. Split content, musical calculations and playable guitar voicings when adding instruments. Browser-dependent audio belongs in a future isolated adapter.
+Public components consume the same mobile-first semantic tokens and light/dark palettes. The bootstrap applies saved or system appearance before hydration. Split content, musical calculations and playable guitar voicings when adding instruments. The chord preview schedules a short Web Audio strum from the selected guitar frets. Audio starts on user interaction and stops when the shape changes or the dialog closes.
 
 ## Export and indexing
 

@@ -30,13 +30,31 @@ const MOVEABLE: Record<ChordQuality, { e: Voicing; a: Voicing }> = {
   add9: { e: [0, 2, 4, 1, -1, -1], a: [-1, 0, 2, 4, 2, -1] },
 };
 
-export function guitarVoicing(symbol: string): readonly number[] {
+export function guitarVoicings(symbol: string): readonly (readonly number[])[] {
   const { pitchClass, quality } = parseChord(symbol);
-  const openShape = OPEN_VOICINGS[symbol];
-  if (openShape) return openShape;
-  const eFret = (pitchClass - 4 + 12) % 12;
-  const aFret = (pitchClass - 9 + 12) % 12;
-  const shape = eFret < aFret ? MOVEABLE[quality].e : MOVEABLE[quality].a;
-  const shift = Math.min(eFret, aFret);
-  return shape.map((fret) => (fret < 0 ? fret : fret + shift));
+  const candidates = [
+    { shape: MOVEABLE[quality].e, shift: (pitchClass + 8) % 12 },
+    { shape: MOVEABLE[quality].a, shift: (pitchClass + 3) % 12 },
+  ].sort((a, b) => a.shift - b.shift);
+  const open = OPEN_VOICINGS[symbol];
+  const forms: number[][] = open ? [[...open]] : [];
+  for (const { shape, shift } of candidates) {
+    const form = shape.map((fret) => (fret < 0 ? fret : fret + shift));
+    if (
+      !forms.some((existing) => existing.every((value, i) => value === form[i]))
+    )
+      forms.push(form);
+  }
+  return forms;
+}
+
+export function guitarVoicing(symbol: string): readonly number[] {
+  return guitarVoicings(symbol)[0]!;
+}
+
+const STANDARD_TUNING = [40, 45, 50, 55, 59, 64] as const;
+export function soundingNotes(frets: readonly number[]) {
+  return frets.flatMap((fret, index) =>
+    fret < 0 ? [] : [STANDARD_TUNING[index]! + fret],
+  );
 }

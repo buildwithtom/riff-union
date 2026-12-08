@@ -4,7 +4,11 @@ import {
   transposeChord,
   type ChordQuality,
 } from "../../src/core/music/chords";
-import { guitarVoicing } from "../../src/core/instruments/guitar";
+import {
+  guitarVoicing,
+  guitarVoicings,
+  soundingNotes,
+} from "../../src/core/instruments/guitar";
 import { getSong, SONGS } from "../../src/data/songs";
 
 const TUNING = [40, 45, 50, 55, 59, 64]; // MIDI pitches, E2 to E4
@@ -51,26 +55,33 @@ describe("playable guitar arrangements", () => {
     it(`sounds the full ${quality || "major"} chord with a root bass in every key`, () => {
       for (let target = 0; target < 12; target++) {
         const symbol = transposeChord("C" + quality, target);
-        const voicing = guitarVoicing(symbol);
-        const pitches = voicing.flatMap((fret, string) =>
-          fret < 0 ? [] : [fret + TUNING[string]!],
+        const forms = guitarVoicings(symbol);
+        expect(new Set(forms.map((form) => form.join(","))).size).toBe(
+          forms.length,
         );
-        const intervals = [
-          ...new Set(pitches.map((p) => (p - target) % 12)),
-        ].sort((a, b) => a - b);
-        expect(intervals, symbol).toEqual(
-          INTERVALS[parseChord(symbol).quality],
-        );
-        expect(Math.min(...pitches) % 12, symbol).toBe(target);
-        const fretted = voicing.filter((f) => f > 0);
-        expect(
-          Math.max(...fretted) - Math.min(...fretted),
-          symbol,
-        ).toBeLessThanOrEqual(4);
-        expect(voicing.length).toBe(6);
-        expect(
-          voicing.every((f) => Number.isInteger(f) && f >= -1 && f <= 12),
-        ).toBe(true);
+        expect(forms.length).toBeGreaterThanOrEqual(2);
+        for (const voicing of forms) {
+          const pitches = voicing.flatMap((fret, string) =>
+            fret < 0 ? [] : [fret + TUNING[string]!],
+          );
+          expect(soundingNotes(voicing)).toEqual(pitches);
+          const intervals = [
+            ...new Set(pitches.map((p) => (p - target) % 12)),
+          ].sort((a, b) => a - b);
+          expect(intervals, symbol).toEqual(
+            INTERVALS[parseChord(symbol).quality],
+          );
+          expect(Math.min(...pitches) % 12, symbol).toBe(target);
+          const fretted = voicing.filter((f) => f > 0);
+          expect(
+            Math.max(...fretted) - Math.min(...fretted),
+            symbol,
+          ).toBeLessThanOrEqual(4);
+          expect(voicing.length).toBe(6);
+          expect(
+            voicing.every((f) => Number.isInteger(f) && f >= -1 && f <= 15),
+          ).toBe(true);
+        }
       }
     });
   }

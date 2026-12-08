@@ -138,6 +138,21 @@ test("transpose, inspect a fingering, autoscroll and return from performance mod
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading")).toHaveText("Gmaj7 guitar chord");
   await expect(dialog.locator("svg")).toBeVisible();
+  const status = dialog.getByRole("status");
+  await expect(status).toContainText("Shape 1");
+  const firstShape = await status.textContent();
+  await dialog.getByRole("button", { name: "Next shape" }).click();
+  await expect(status).toContainText("Shape 2");
+  await dialog.getByRole("button", { name: "Play chord" }).click();
+  await expect(dialog.getByRole("alert")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Previous shape" }).click();
+  await expect(status).toHaveText(firstShape!);
+  await dialog.getByRole("button", { name: "Close chord diagram" }).click();
+  await expect(dialog).toHaveCount(0);
+  await chord.click();
+  await page.mouse.click(2, 2);
+  await expect(dialog).toHaveCount(0);
+  await chord.click();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await page

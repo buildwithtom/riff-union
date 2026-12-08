@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Song } from "@/data/songs";
 import { transposeChord } from "@/core/music/chords";
-import { describeVoicing, GuitarDiagram } from "./GuitarDiagram";
+import { GuitarDiagram } from "./GuitarDiagram";
+import { ChordDialog } from "./ChordDialog";
 import { ReaderIcon } from "./ReaderIcon";
 import { useAutoscroll } from "./use-autoscroll";
 import styles from "./Reader.module.css";
@@ -15,7 +16,6 @@ export function SongReader({ song }: { song: Song }) {
   const [semitones, setSemitones] = useState(0);
   const [performance, setPerformance] = useState(false);
   const [selectedChord, setSelectedChord] = useState<string>();
-  const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLElement>(null);
   const { scrolling, setScrolling, speed, setSpeed } = useAutoscroll(sheet);
   const titleLanguage = song.language === "Malayalam" ? "ml" : "en";
@@ -31,10 +31,6 @@ export function SongReader({ song }: { song: Song }) {
       ),
     ),
   ];
-
-  useEffect(() => {
-    if (selectedChord) dialog.current?.showModal();
-  }, [selectedChord]);
 
   function showDiagram(chord: string) {
     setScrolling(false);
@@ -214,29 +210,12 @@ export function SongReader({ song }: { song: Song }) {
           </aside>
         )}
       </div>
-      <dialog
-        ref={dialog}
-        aria-labelledby="chord-title"
-        className={styles.dialog}
-        onClose={() => setSelectedChord(undefined)}
-      >
-        {selectedChord && (
-          <>
-            <h2 id="chord-title">{selectedChord} guitar chord</h2>
-            <GuitarDiagram chord={selectedChord} />
-            <p className={styles.tuning}>From lowest to highest string</p>
-            <p className={styles.voicingText}>
-              {describeVoicing(selectedChord)}.
-            </p>
-            <button
-              className={styles.close}
-              onClick={() => dialog.current?.close()}
-            >
-              Close
-            </button>
-          </>
-        )}
-      </dialog>
+      {selectedChord && (
+        <ChordDialog
+          chord={selectedChord}
+          onClose={() => setSelectedChord(undefined)}
+        />
+      )}
     </article>
   );
 }

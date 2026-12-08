@@ -3,8 +3,8 @@ import styles from "./Reader.module.css";
 
 const STRING_NAMES = ["low E", "A", "D", "G", "B", "high E"] as const;
 
-export function describeVoicing(chord: string) {
-  return guitarVoicing(chord)
+export function describeVoicing(strings: readonly number[]) {
+  return strings
     .map((fret, index) => {
       const position = fret < 0 ? "mute" : fret === 0 ? "open" : `fret ${fret}`;
       return `${STRING_NAMES[index]} ${position}`;
@@ -12,8 +12,13 @@ export function describeVoicing(chord: string) {
     .join(", ");
 }
 
-export function GuitarDiagram({ chord }: { chord: string }) {
-  const strings = guitarVoicing(chord);
+export function GuitarDiagram({
+  chord,
+  strings = guitarVoicing(chord),
+}: {
+  chord: string;
+  strings?: readonly number[];
+}) {
   const pressed = strings.filter((fret) => fret > 0);
   const highest = Math.max(...pressed, 1);
   const first = highest > 4 ? Math.min(...pressed) : 1;

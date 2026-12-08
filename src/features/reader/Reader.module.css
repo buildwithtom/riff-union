@@ -22,7 +22,6 @@
 .back,
 .mode,
 .scrollButton,
-.close,
 .reset,
 .stepper button,
 .speed select {
@@ -31,7 +30,6 @@
 }
 .mode,
 .scrollButton,
-.close,
 .reset,
 .stepper button,
 .speed select,
@@ -58,7 +56,6 @@
 }
 .mode,
 .scrollButton,
-.close,
 .speed select {
   padding-inline: var(--space-3);
   border: var(--border-width) solid var(--color-border-control);
@@ -154,14 +151,12 @@
   text-decoration: underline;
   color: var(--color-brand);
 }
-.scrollButton,
-.close {
+.scrollButton {
   color: var(--color-action-primary-text);
   background: var(--color-action-primary);
   border-color: var(--color-action-primary);
 }
-.scrollButton:hover,
-.close:hover {
+.scrollButton:hover {
   background: var(--color-action-hover);
 }
 .speed select {
@@ -276,17 +271,6 @@
   margin: var(--space-5) auto;
   max-width: 10.5rem;
 }
-.dialog .tuning {
-  margin-block-end: var(--space-1);
-}
-.voicingText {
-  line-height: var(--leading-body);
-}
-.close {
-  margin-block-start: var(--space-5);
-  width: 100%;
-  font-weight: var(--weight-semibold);
-}
 .srOnly {
   position: absolute;
   width: 1px;
@@ -357,4 +341,34 @@
   .chordGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+.dialogHeading,
+.forms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.iconButton,
+.playChord {
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  border: var(--border-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.iconButton {
+  font-size: var(--font-size-lead);
+}
+.iconButton:disabled {
+  visibility: hidden;
+}
+.playChord {
+  width: 100%;
+  margin-top: var(--space-4);
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  font-weight: var(--weight-semibold);
 }
