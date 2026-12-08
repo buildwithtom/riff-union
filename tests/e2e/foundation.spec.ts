@@ -137,12 +137,27 @@ test("transpose, inspect a fingering, autoscroll and return from performance mod
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading")).toHaveText("Gmaj7 guitar chord");
-  await expect(dialog.locator("svg")).toBeVisible();
+  const diagram = dialog.locator("svg").filter({ has: page.locator("line") });
+  await expect(diagram).toBeVisible();
   const status = dialog.getByRole("status");
   await expect(status).toContainText("Shape 1");
   const firstShape = await status.textContent();
   await dialog.getByRole("button", { name: "Next shape" }).click();
   await expect(status).toContainText("Shape 2");
+  const chart = (await diagram.boundingBox())!;
+  for (const name of ["Previous shape", "Next shape"]) {
+    const control = dialog.getByRole("button", { name });
+    const icon = (await control.locator("svg").boundingBox())!;
+    const target = (await control.boundingBox())!;
+    expect(target.width).toBeGreaterThanOrEqual(44);
+    expect(target.height).toBeGreaterThanOrEqual(44);
+    expect(
+      Math.abs(icon.y + icon.height / 2 - (chart.y + chart.height / 2)),
+    ).toBeLessThan(1);
+    if (name === "Previous shape")
+      expect(icon.x + icon.width).toBeLessThan(chart.x);
+    else expect(icon.x).toBeGreaterThan(chart.x + chart.width);
+  }
   await dialog.getByRole("button", { name: "Play chord" }).click();
   await expect(dialog.getByRole("alert")).toHaveCount(0);
   await dialog.getByRole("button", { name: "Previous shape" }).click();

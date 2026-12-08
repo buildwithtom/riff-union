@@ -76,10 +76,11 @@ export function ChordDialog({
           aria-label="Close chord diagram"
           onClick={() => dialog.current?.close()}
         >
-          ×
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="m5 5 18 18M23 5 5 23" strokeWidth="1.5" />
+          </svg>
         </button>
       </div>
-      <GuitarDiagram chord={chord} strings={form} />
       <div className={styles.forms}>
         <button
           className={styles.iconButton}
@@ -87,20 +88,25 @@ export function ChordDialog({
           disabled={index === 0}
           onClick={() => move(-1)}
         >
-          ‹
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m13 4-6 6 6 6" />
+          </svg>
         </button>
-        <span role="status">
-          Shape {index + 1} of {forms.length}
-          <span className={styles.srOnly}>. {describeVoicing(form)}</span>
-        </span>
+        <GuitarDiagram chord={chord} strings={form} />
         <button
           className={styles.iconButton}
           aria-label="Next shape"
           disabled={index === forms.length - 1}
           onClick={() => move(1)}
         >
-          ›
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m7 4 6 6-6 6" />
+          </svg>
         </button>
+      </div>
+      <div className={styles.shapeCount} role="status">
+        Shape {index + 1} of {forms.length}
+        <span className={styles.srOnly}>. {describeVoicing(form)}</span>
       </div>
       <button className={styles.playChord} onClick={play}>
         <span aria-hidden="true">▷ </span>Play chord

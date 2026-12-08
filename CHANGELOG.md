@@ -1,6 +1,6 @@
 # Changelog
 
-- Added alternate guitar shapes and a strummed audio preview to the chord dialog, with arrow navigation and close-icon, Escape and backdrop dismissal.
+- Added alternate guitar shapes and a strummed audio preview to the chord dialog, with chevrons centered beside the diagram and borderless close-icon, Escape and backdrop dismissal.
 
 ## Song discovery and guitar reader · 2026-12-08
 

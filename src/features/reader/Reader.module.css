@@ -268,7 +268,7 @@
     var(--font-ui);
 }
 .dialog .diagram {
-  margin: var(--space-5) auto;
+  margin-inline: auto;
   max-width: 10.5rem;
 }
 .srOnly {
@@ -342,8 +342,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-.dialogHeading,
-.forms {
+.dialogHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -359,8 +358,30 @@
   color: var(--color-text-primary);
   cursor: pointer;
 }
+.forms {
+  display: grid;
+  grid-template-columns: var(--target-size) minmax(0, 1fr) var(--target-size);
+  align-items: center;
+  margin-block: var(--space-4) var(--space-2);
+}
+.shapeCount {
+  text-align: center;
+}
 .iconButton {
-  font-size: var(--font-size-lead);
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.iconButton svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .iconButton:disabled {
   visibility: hidden;
