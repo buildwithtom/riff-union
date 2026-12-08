@@ -146,6 +146,21 @@ test("transpose, inspect a fingering, autoscroll and return from performance mod
   await page
     .getByRole("button", { name: "Exit performance mode", exact: true })
     .click();
+  // A short arrangement can fit entirely on a tall tablet. Verify that
+  // autoscroll stops there, then exercise movement in a shorter viewport.
+  const sheetFits = await page
+    .locator("section[aria-labelledby='sheet-title']")
+    .evaluate(
+      (element) => element.getBoundingClientRect().bottom <= window.innerHeight,
+    );
+  if (sheetFits) {
+    await page.getByRole("button", { name: "Start autoscroll" }).click();
+    await expect(
+      page.getByRole("button", { name: "Start autoscroll" }),
+    ).toBeVisible();
+    const width = await page.evaluate(() => window.innerWidth);
+    await page.setViewportSize({ width, height: 480 });
+  }
   await page.getByRole("button", { name: "Start autoscroll" }).click();
   const before = await page.evaluate(() => window.scrollY);
   await expect

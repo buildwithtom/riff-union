@@ -2,7 +2,9 @@
 
 Search three original English and Malayalam songs, open a guitar arrangement, transpose it and practice with chord diagrams and autoscroll.
 
-The [Milestone 01 engineering report](docs/MILESTONE_01_REPORT.md) records the verification results, mobile test conditions, operating costs and outstanding release checks.
+Review the [current prototype screenshots and limitations](docs/review/song-prototype/README.md).
+
+The historical [Milestone 01 engineering report](docs/MILESTONE_01_REPORT.md) records the verification results, mobile test conditions, operating costs and outstanding release checks.
 
 ## Run locally
 
