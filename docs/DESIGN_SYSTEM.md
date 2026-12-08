@@ -47,3 +47,5 @@ Use native controls with meaningful labels, visible focus, a bypass link and gen
 ## Interaction feedback
 
 Give every enabled button, icon control and link visible hover feedback inside `@media (hover: hover)`. Keep keyboard focus visible and touch actions available on the first tap. Use short, token-based transitions and honor reduced-motion preferences for dialog entry and dismissal. [CSS hover capability](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover) · [WCAG focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) · [WCAG interaction motion](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
+
+Chord previews anchor to the selected lyric cue or fingering button. Prefer placement above, flip below when space is limited, and keep the panel within the safe-area gutters. Center the full chord symbol above the diagram. Hover previews leave focus in place. Click, tap, Enter or Space pins the preview for browsing shapes and playing audio.

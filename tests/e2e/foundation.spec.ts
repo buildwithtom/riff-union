@@ -136,7 +136,7 @@ test("transpose, inspect a fingering, autoscroll and return from performance mod
   await chord.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("heading")).toHaveText("Gmaj7 guitar chord");
+  await expect(dialog.getByRole("heading")).toHaveText("Gmaj7");
   const diagram = dialog.locator("svg").filter({ has: page.locator("line") });
   await expect(diagram).toBeVisible();
   const status = dialog.getByRole("status");
@@ -265,4 +265,43 @@ test("chord controls adapt feedback to pointer and motion preferences", async ({
     await expect(dialog).toHaveCount(0);
     await expect(chord).toBeFocused();
   }
+});
+
+test("hover preview follows its chord and stays open when pinned", async ({
+  page,
+}, info) => {
+  test.skip(
+    info.project.name !== "desktop",
+    "Requires a hover-capable pointer",
+  );
+  await page.goto(reader);
+  const cue = page
+    .getByRole("button", { name: /Show .+ guitar chord/ })
+    .first();
+  const panel = page.getByRole("dialog");
+  await cue.hover();
+  await expect(panel).toBeVisible();
+  const above = (await panel.boundingBox())!;
+  const trigger = (await cue.boundingBox())!;
+  expect(above.y + above.height).toBeCloseTo(trigger.y - 4, 0);
+  await panel.hover();
+  await page.waitForTimeout(300);
+  await expect(panel).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(panel).toHaveCount(0);
+  await cue.hover();
+  await expect(panel).toBeVisible();
+  await cue.click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(350);
+  await expect(panel).toBeVisible();
+  await page.setViewportSize({ width: 1100, height: 500 });
+  await cue.evaluate((el) =>
+    window.scrollBy(0, el.getBoundingClientRect().top - 80),
+  );
+  const below = (await panel.boundingBox())!;
+  const moved = (await cue.boundingBox())!;
+  expect(below.y).toBeCloseTo(moved.y + moved.height + 4, 0);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
 });

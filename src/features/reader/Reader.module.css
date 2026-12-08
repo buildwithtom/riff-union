@@ -197,6 +197,11 @@
   font: var(--weight-bold) var(--font-size-body)/1.25 var(--font-mono);
   color: var(--color-chord-active);
 }
+.inlineChord[aria-expanded="true"],
+.diagramButton[aria-expanded="true"] {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-control);
+}
 .lyric {
   overflow-wrap: anywhere;
   font: var(--weight-medium) var(--font-size-lead)/var(--leading-body)
@@ -232,18 +237,29 @@
   width: 100%;
   max-width: 6.4rem;
 }
+.popoverViewport {
+  position: fixed;
+  inset: calc(var(--safe-top) + var(--space-2))
+    calc(var(--safe-right) + var(--space-2))
+    calc(var(--safe-bottom) + var(--space-2))
+    calc(var(--safe-left) + var(--space-2));
+  pointer-events: none;
+  z-index: 4;
+}
 .dialog {
-  width: min(22rem, calc(100% - var(--space-8)));
-  max-height: calc(100dvh - var(--space-8));
-  padding: var(--space-6);
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  pointer-events: auto;
+  width: min(15rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
   border: var(--border-width) solid var(--color-border-control);
   border-radius: var(--radius-control);
   color: var(--color-text-primary);
   background: var(--color-background);
   box-shadow: var(--shadow-raised);
-}
-.dialog::backdrop {
-  background: color-mix(in srgb, var(--color-text-primary) 35%, transparent);
 }
 .dialog h2 {
   font: var(--weight-bold) var(--font-size-lead)/var(--leading-heading)
@@ -325,10 +341,16 @@
   }
 }
 .dialogHeading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  display: grid;
+  place-items: center;
+  min-height: var(--target-size);
+  padding-inline: var(--target-size);
+  text-align: center;
+}
+.dialogHeading .iconButton {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
 }
 .iconButton,
 .playChord {
@@ -344,7 +366,7 @@
   display: grid;
   grid-template-columns: var(--target-size) minmax(0, 1fr) var(--target-size);
   align-items: center;
-  margin-block: var(--space-4) var(--space-2);
+  margin-block: var(--space-1) var(--space-2);
 }
 .shapeCount {
   text-align: center;
@@ -416,19 +438,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dialog[open],
-  .dialog[open]::backdrop {
+  .dialog[open] {
     opacity: 1;
     transition: opacity var(--duration-fast) var(--ease-out);
   }
   @starting-style {
-    .dialog[open],
-    .dialog[open]::backdrop {
+    .dialog[open] {
       opacity: 0;
     }
   }
-  .dialog[data-closing],
-  .dialog[data-closing]::backdrop {
+  .dialog[data-closing] {
     opacity: 0;
   }
 }

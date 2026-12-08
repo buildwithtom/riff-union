@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Song } from "@/data/songs";
 import { transposeChord } from "@/core/music/chords";
 import { GuitarDiagram } from "./GuitarDiagram";
@@ -15,7 +15,13 @@ const TRANSPOSE_LIMIT = 6;
 export function SongReader({ song }: { song: Song }) {
   const [semitones, setSemitones] = useState(0);
   const [performance, setPerformance] = useState(false);
-  const [selectedChord, setSelectedChord] = useState<string>();
+  const [selectedChord, setSelectedChord] = useState<{
+    chord: string;
+    anchor: HTMLButtonElement;
+    pinned: boolean;
+  }>();
+  const hoverTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const sheet = useRef<HTMLElement>(null);
   const { scrolling, setScrolling, speed, setSpeed } = useAutoscroll(sheet);
   const titleLanguage = song.language === "Malayalam" ? "ml" : "en";
@@ -32,9 +38,37 @@ export function SongReader({ song }: { song: Song }) {
     ),
   ];
 
-  function showDiagram(chord: string) {
-    setScrolling(false);
-    setSelectedChord(chord);
+  function triggerProps(chord: string, id: string) {
+    const expanded = selectedChord?.anchor.id === id;
+    function show(anchor: HTMLButtonElement, pinned: boolean) {
+      window.clearTimeout(hoverTimer.current);
+      if (pinned) setScrolling(false);
+      setSelectedChord({ chord, anchor, pinned });
+    }
+    return {
+      id,
+      "aria-haspopup": "dialog" as const,
+      "aria-expanded": expanded,
+      "aria-controls": expanded ? "chord-popover" : undefined,
+      onClick: (event: React.MouseEvent<HTMLButtonElement>) =>
+        show(event.currentTarget, true),
+      onPointerEnter: (event: PointerEvent<HTMLButtonElement>) => {
+        if (
+          selectedChord?.pinned ||
+          scrolling ||
+          event.pointerType === "touch" ||
+          !matchMedia("(hover: hover)").matches
+        )
+          return;
+        const anchor = event.currentTarget;
+        window.clearTimeout(hoverTimer.current);
+        hoverTimer.current = window.setTimeout(() => show(anchor, false), 220);
+      },
+      onPointerLeave: () => window.clearTimeout(hoverTimer.current),
+      onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
+        if (event.key === "Escape") window.clearTimeout(hoverTimer.current);
+      },
+    };
   }
 
   function togglePerformance() {
@@ -158,7 +192,7 @@ export function SongReader({ song }: { song: Song }) {
             Chord sheet
           </h2>
           {!performance && <p className={styles.tuning}>{song.description}</p>}
-          {song.sections.map((section) => (
+          {song.sections.map((section, sectionIndex) => (
             <section key={section.title} className={styles.verse}>
               <h3>{section.title}</h3>
               {section.lines.map((line, lineIndex) => (
@@ -170,9 +204,11 @@ export function SongReader({ song }: { song: Song }) {
                         <button
                           className={styles.inlineChord}
                           lang="en"
-                          aria-haspopup="dialog"
+                          {...triggerProps(
+                            name,
+                            `cue-${sectionIndex}-${lineIndex}-${phraseIndex}`,
+                          )}
                           aria-label={`Show ${name} guitar chord`}
-                          onClick={() => showDiagram(name)}
                         >
                           {name}
                         </button>
@@ -199,8 +235,7 @@ export function SongReader({ song }: { song: Song }) {
                   className={styles.diagramButton}
                   key={chord}
                   aria-label={`View ${chord} fingering`}
-                  aria-haspopup="dialog"
-                  onClick={() => showDiagram(chord)}
+                  {...triggerProps(chord, `shape-${chord}`)}
                 >
                   <strong>{chord}</strong>
                   <GuitarDiagram chord={chord} />
@@ -212,8 +247,15 @@ export function SongReader({ song }: { song: Song }) {
       </div>
       {selectedChord && (
         <ChordDialog
-          chord={selectedChord}
-          onClose={() => setSelectedChord(undefined)}
+          key={selectedChord.anchor.id}
+          chord={selectedChord.chord}
+          anchor={selectedChord.anchor}
+          pinned={selectedChord.pinned}
+          onClose={() =>
+            setSelectedChord((current) =>
+              current?.anchor === selectedChord.anchor ? undefined : current,
+            )
+          }
         />
       )}
     </article>

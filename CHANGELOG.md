@@ -1,5 +1,7 @@
 # Changelog
 
+- Replaced the centered chord dialog with a compact anchored preview that opens on hover and pins on click, tap or keyboard activation.
+
 - Added hover feedback across the library and reader, and a reduced-motion-aware fade when the chord dialog opens and closes.
 
 - Added alternate guitar shapes and a strummed audio preview to the chord dialog, with chevrons centered beside the diagram and borderless close-icon, Escape and backdrop dismissal.
