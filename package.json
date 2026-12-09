@@ -17,15 +17,18 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:auth:live": "node tests/live/auth.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@electric-sql/pglite": "0.6.2",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.0",
     "@playwright/test": "1.65.2",

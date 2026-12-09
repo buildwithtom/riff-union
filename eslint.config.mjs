@@ -19,6 +19,7 @@ export default defineConfig([
     files: ["src/**/*.tsx"],
     extends: [next.configs["core-web-vitals"], hooks.configs.flat.recommended],
   },
+  { files: ["tests/live/*.mjs"], languageOptions: { globals: globals.node } },
   {
     files: ["public/theme-init.js"],
     languageOptions: { globals: globals.browser },
