@@ -27,7 +27,7 @@ const MOVEABLE: Record<ChordQuality, { e: Voicing; a: Voicing }> = {
   maj7: { e: [0, -1, 1, 1, 0, -1], a: [-1, 0, 2, 1, 2, 0] },
   m7: { e: [0, 2, 0, 0, 0, 0], a: [-1, 0, 2, 0, 1, 0] },
   sus4: { e: [0, 2, 2, 2, 0, 0], a: [-1, 0, 2, 2, 3, 0] },
-  add9: { e: [0, 2, 4, 1, -1, -1], a: [-1, 0, 2, 4, 2, -1] },
+  add9: { e: [0, 2, 2, 1, 0, 2], a: [-1, 0, 2, 4, 2, -1] },
 };
 
 export function guitarVoicings(symbol: string): readonly (readonly number[])[] {

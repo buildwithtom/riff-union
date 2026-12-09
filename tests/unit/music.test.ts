@@ -21,6 +21,23 @@ const INTERVALS: Record<ChordQuality, number[]> = {
   add9: [0, 2, 4, 7],
 };
 
+// One finger can hold a partial barre across equal or higher frets. An
+// open, muted or lower-fretted string splits that barre into separate grips.
+function frettingFingers(form: readonly number[]) {
+  let count = 0;
+  for (const fret of new Set(form.filter((f) => f > 0))) {
+    let held = false;
+    for (const position of form) {
+      if (position < fret) held = false;
+      if (position === fret && !held) {
+        count++;
+        held = true;
+      }
+    }
+  }
+  return count;
+}
+
 describe("harmonic notation", () => {
   it("preserves chord quality while spelling roots in the destination major key", () => {
     expect(transposeChord("Em7", -2, "G")).toBe("Dm7");
@@ -40,7 +57,8 @@ describe("harmonic notation", () => {
     }
     for (const shift of [0.5, NaN, Infinity])
       expect(() => transposeChord("C", shift)).toThrow();
-    expect(() => transposeChord("D", 1, "Am")).toThrow();
+    for (const shift of [0, 1, 12])
+      expect(() => transposeChord("D", shift, "Am")).toThrow();
   });
 });
 
@@ -77,6 +95,7 @@ describe("playable guitar arrangements", () => {
             Math.max(...fretted) - Math.min(...fretted),
             symbol,
           ).toBeLessThanOrEqual(4);
+          expect(frettingFingers(voicing), symbol).toBeLessThanOrEqual(4);
           expect(voicing.length).toBe(6);
           expect(
             voicing.every((f) => Number.isInteger(f) && f >= -1 && f <= 15),

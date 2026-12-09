@@ -201,7 +201,8 @@ test("transpose, inspect a fingering, autoscroll and return from performance mod
     page.getByRole("button", { name: "Start autoscroll" }),
   ).toBeVisible();
 });
-for (const route of ["/", reader]) {
+const malayalamReader = "/songs/kadalkkaattu/";
+for (const route of ["/", reader, malayalamReader]) {
   test(
     "both themes reflow and pass accessibility checks at " + route,
     async ({ page }) => {
@@ -221,6 +222,24 @@ for (const route of ["/", reader]) {
         ).toBeLessThanOrEqual(
           await page.evaluate(() => document.documentElement.clientWidth),
         );
+        if (route === malayalamReader) {
+          await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute(
+            "lang",
+            "ml",
+          );
+          await expect(
+            page.getByText("ഉപ്പുകാറ്റിൽ", { exact: true }),
+          ).toBeVisible();
+          expect(
+            await page.evaluate(() =>
+              [...document.fonts].some(
+                (face) =>
+                  face.family.includes("Noto Sans Malayalam") &&
+                  face.status === "loaded",
+              ),
+            ),
+          ).toBe(true);
+        }
         const result = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
           .analyze();
@@ -299,9 +318,14 @@ test("hover preview follows its chord and stays open when pinned", async ({
   await cue.evaluate((el) =>
     window.scrollBy(0, el.getBoundingClientRect().top - 80),
   );
-  const below = (await panel.boundingBox())!;
-  const moved = (await cue.boundingBox())!;
-  expect(below.y).toBeCloseTo(moved.y + moved.height + 4, 0);
+  // Scroll and resize observers position the panel on a subsequent browser frame.
+  await expect
+    .poll(async () => {
+      const below = (await panel.boundingBox())!;
+      const moved = (await cue.boundingBox())!;
+      return below.y - moved.y - moved.height;
+    })
+    .toBeCloseTo(4, 0);
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
 });

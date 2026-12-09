@@ -1,5 +1,7 @@
 # Changelog
 
+- Audited every guitar shape, reduced the E-root add9 stretch, validated original keys consistently at octave offsets and added both-theme Malayalam reader checks.
+
 - Replaced the centered chord dialog with a compact anchored preview that opens on hover and pins on click, tap or keyboard activation.
 
 - Added hover feedback across the library and reader, and a reduced-motion-aware fade when the chord dialog opens and closes.
