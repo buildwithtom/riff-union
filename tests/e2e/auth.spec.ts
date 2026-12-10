@@ -10,6 +10,9 @@ test("public auth forms support autofill, password visibility, validation and re
     "username",
   );
   await page.getByRole("link", { name: "Create account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Create account", exact: true }),
+  ).toBeVisible();
   if (
     await page.getByText("Account access is unavailable on this site.").count()
   ) {
@@ -25,7 +28,9 @@ test("public auth forms support autofill, password visibility, validation and re
     await page.getByRole("button", { name: "Show password" }).click();
     await expect(password).toHaveAttribute("type", "text");
     await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page.getByRole("alert")).toContainText("12 characters");
+    await expect(page.getByRole("main").getByRole("alert")).toContainText(
+      "12 characters",
+    );
   }
   for (const theme of ["union-press", "dark-performance"]) {
     if (theme === "dark-performance")
@@ -48,6 +53,8 @@ test("public auth forms support autofill, password visibility, validation and re
   await page.goto("/account/");
   await expect(page.getByText("Log in to open your profile.")).toBeVisible();
   await page.goto("/auth/callback/?next=https://example.test/");
-  await expect(page.getByRole("alert")).toContainText("incomplete");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "incomplete",
+  );
   await expect(page).toHaveURL(/\/auth\/callback\/$/);
 });

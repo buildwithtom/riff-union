@@ -1,5 +1,7 @@
 # Changelog
 
+- Added opt-in Supabase authentication, owner-only profiles, email verification and recovery, Google PKCE sign-in, and local authentication integration coverage.
+
 - Audited every guitar shape, reduced the E-root add9 stretch, validated original keys consistently at octave offsets and added both-theme Malayalam reader checks.
 
 - Replaced the centered chord dialog with a compact anchored preview that opens on hover and pins on click, tap or keyboard activation.

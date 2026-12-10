@@ -10,6 +10,10 @@ Public components consume the same mobile-first semantic tokens and light/dark p
 
 Preview builds opt out of indexing. An approved public release may set `RIFF_PUBLIC_ORIGIN` to the HTTPS origin to emit a public homepage canonical URL, Open Graph URL, WebSite structured data and a sitemap containing the library and the three original arrangements. The prototype song pages are available for review and the development showcase has been removed. Robots rules and noindex describe intended crawler behavior. Treat every file in a published export as publicly readable.
 
+## Accounts
+
+A statically exported account shell uses a browser Supabase client. Supabase Auth verifies credentials and PostgreSQL row-level policies restrict profile data. [Authentication setup and security boundaries](AUTHENTICATION.md)
+
 ## Future music and data boundaries
 
 | Concern                   | Intended responsibility                                                                                                                                                                                                                                                                                             |
