@@ -329,3 +329,22 @@ test("hover preview follows its chord and stays open when pinned", async ({
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
 });
+
+test("primary navigation links the product sections", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  for (const name of ["Academy", "Pro", "Songs"]) {
+    const link = nav.getByRole("link", { name, exact: true });
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "page");
+    if (name !== "Songs")
+      await expect(
+        page.getByRole("heading", { name, exact: true }),
+      ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});

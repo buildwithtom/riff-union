@@ -93,6 +93,10 @@
   font-weight: var(--weight-semibold);
 }
 .nav {
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
   justify-content: center;
   text-decoration: none;
 }
@@ -120,8 +124,10 @@
   .toggle:hover:enabled {
     background: var(--color-surface);
   }
-  .links a:hover,
   .nav:hover {
+    background: var(--color-action-hover);
+  }
+  .links a:hover {
     color: var(--color-brand);
     text-decoration: underline;
   }
