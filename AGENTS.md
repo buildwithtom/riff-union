@@ -4,11 +4,13 @@ Read the applicable instructions and relevant documents in `docs/` before editin
 
 ## Product and scope
 
-Build a mobile-first, accessible music product for Malayalam and English audiences. Prioritize accurate musical information, original editorial design and musician workflows. Play is the first module. Obtain review of the current milestone before proceeding down the [roadmap](docs/ROADMAP.md). Present only working actions and clearly label original demonstration content.
+Build a mobile-first, accessible music product for Malayalam and English audiences. Prioritize accurate musical information, clear, compact song discovery and musician workflows. Play is the first module. Obtain review of the current milestone before proceeding down the [roadmap](docs/ROADMAP.md). Present only working actions and clearly label original demonstration content.
+
+The public entry point is a searchable song library. Build musician-facing workflows with real content, usable touch targets and working controls. Keep design specifications and milestone explanations in repository documentation. Song pages pair lyric cues with instrument-independent chords and derive guitar diagrams from verified voicings.
 
 ## Mobile-first development is permanent
 
-Start each view and workflow at 320 CSS pixels with real content and touch input. Put the narrow layout in the base CSS. Progressively enhance it with fluid semantic tokens and content-driven minimum-width queries. Preserve every core action across phone, tablet, landscape and desktop. Place frequent actions where one hand can reach them, keep controls at least 44 CSS pixels in each dimension, and support keyboard, screen readers and visible focus. Hover can enhance feedback only.
+Start each view and workflow at 320 CSS pixels with real content and touch input. Put the narrow layout in the base CSS. Progressively enhance it with fluid semantic tokens and content-driven minimum-width queries. Preserve every core action across phone, tablet, landscape and desktop. Place frequent actions where one hand can reach them, keep controls at least 44 CSS pixels in each dimension, and support keyboard, screen readers and visible focus. Give every enabled button, icon control and link visible hover feedback inside `@media (hover: hover)`. Keep keyboard focus visible and touch actions available on the first tap. Use short, token-based transitions and honor reduced-motion preferences for dialog entry and dismissal.
 
 Use the shared safe-area gutters and dynamic viewport sizing. Keep zoom enabled, respect reduced motion and allow text to reflow without clipping or horizontal page scrolling. Prefer static HTML, local subset fonts and small route-specific assets. Evaluate changes on slower networks and lower-end mobile hardware. Treat a tablet on a music stand and a phone turned sideways as design inputs from the start.
 

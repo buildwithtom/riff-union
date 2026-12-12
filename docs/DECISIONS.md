@@ -1,4 +1,6 @@
-# Foundation decisions
+# Architecture decisions
+
+The product owner subsequently approved a searchable catalogue and guitar reader. The original static study and internal showcase have been superseded by three authored songs, a focused transposition model and standard-tuning guitar diagrams. The table below records the initial foundation decisions.
 
 | Decision                                       | Alternatives considered                                                | Reason and cost                                                                                                                                                                                                        |
 | ---------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,3 +25,11 @@ TypeScript 6.0.3 falls inside the supported range of typescript-eslint 8.74.0. T
 ### Hosting costs
 
 Reconsider static export when authenticated server reads or rapidly changing publication state become necessary. Measure new dependencies on the routes that need them. Bring licensing, recurring costs, expected growth and vendor dependency to review before adopting a hosted service. The foundation has no provisioned cloud resources or paid APIs. Local development uses existing hardware. CI usage and eventual hosting or domains depend on the owner's plan and traffic.
+
+## Authentication foundation
+
+Retain the static export. The public library and chord sheets remain build-time HTML. The browser submits credentials to Supabase Auth over HTTPS. Supabase verifies identities and refreshes sessions. PostgreSQL enforces private profile access on every Data API request using the authenticated subject. Account HTML contains a public shell with no embedded user records.
+
+A server-enabled Next.js deployment could keep session credentials in HttpOnly cookies with a backend handling every private operation. That would introduce a request-time host, CSRF controls and per-user cache isolation. This milestone has no privileged application operations. The browser approach keeps static hosting viable but gives trusted origin scripts access to the session, making script provenance and XSS prevention essential. Revisit a server backend before adding privileged workflows.
+
+Use a publishable key, the official JavaScript SDK, fixed same-origin return routes and PKCE for Google. Email confirmation and recovery use single-use verification hashes. The public catalogue stays in source control. [Supabase sessions](https://supabase.com/docs/guides/auth/sessions) · [PostgreSQL authorization](https://supabase.com/docs/guides/database/postgres/row-level-security)

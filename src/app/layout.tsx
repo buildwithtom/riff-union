@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 import { publicOrigin } from "@/lib/publication";
 import "@/styles/globals.css";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Riff Union",
   },
   description:
-    "An independent field guide for musicians. Explore an original four-bar practice study from Riff Union Play.",
+    "Find songs, read guitar chord sheets and practice in your preferred key.",
   metadataBase: publicOrigin ? new URL(publicOrigin) : null,
   robots: { index: false, follow: false },
 };
@@ -41,7 +40,6 @@ export default function RootLayout({
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter />
       </body>
     </html>
   );

@@ -6,17 +6,17 @@ Riff Union helps musicians discover, understand, play and learn music. Our first
 
 ## Product family
 
-| Module  | Purpose                                                               | Scope today                                                            |
-| ------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Play    | Discover music and work with playable arrangements                    | Foundation shell, visual language and original static practice example |
-| Academy | Learn through structured instrument lessons, exercises and assessment | Planned after the Play foundation                                      |
-| Studio  | Tune, explore harmony and build practice exercises                    | Planned after the Play foundation                                      |
+| Module  | Purpose                                                               | Scope today                                                             |
+| ------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Play    | Discover music and work with playable arrangements                    | Song and artist search, language filters and transposable guitar sheets |
+| Academy | Learn through structured instrument lessons, exercises and assessment | Planned after the Play foundation                                       |
+| Studio  | Tune, explore harmony and build practice exercises                    | Planned after the Play foundation                                       |
 
 A shared identity, visual system and instrument-independent representation will let musicians move between these experiences. Prioritize guitar, then add piano, bass, ukulele and other instruments where real arrangements support them.
 
 ## Product and business priorities
 
-- Make Malayalam script and romanized Malayalam (Manglish) practical ways to find the same musical work. Preserve original spelling, language and attribution. Search and a catalogue belong to the discovery milestone.
+- Make Malayalam script and romanized Malayalam (Manglish) practical ways to find the same musical work. Preserve original spelling, language and attribution. The prototype catalogue supports both scripts.
 - Earn trust with verified arrangements, readable notation, visible provenance and a correction process.
 - Offer public pages with stable addresses and readable HTML. Index only cleared, published content.
 - Keep initial fixed operating costs near zero. Evaluate premium education, advanced practice tools and licensed catalogues with musicians before making paid commitments.
@@ -28,4 +28,4 @@ The first design review for every core task starts with a musician using one han
 
 ## Release boundaries
 
-Milestone 01 ends with local engineering and product review. It collects no accounts, recordings or analytics. A live domain, brand-name clearance, a commercial music catalogue, content partnerships and public deployment each require a separate decision. See [release criteria](ROADMAP.md) and the [content policy](CONTENT_POLICY.md).
+The functional prototype is available for local product review. It collects no accounts, recordings or analytics. A live domain, brand-name clearance, a commercial music catalogue, content partnerships and public deployment each require a separate decision. See [release criteria](ROADMAP.md) and the [content policy](CONTENT_POLICY.md).

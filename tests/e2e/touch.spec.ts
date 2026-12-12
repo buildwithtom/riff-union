@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("read the sheet and visit the specimen by touch", async ({ page }) => {
+test("open an arrangement and inspect a chord by touch", async ({ page }) => {
   await page.goto("/");
   const width = page.viewportSize()!.width;
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
@@ -11,34 +11,21 @@ test("read the sheet and visit the specimen by touch", async ({ page }) => {
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(width);
   for (const control of await page
-    .locator("header a, header select, main a, footer a")
+    .locator("header a, header button, main a, main button")
     .all()) {
     const bounds = await control.boundingBox();
     expect(bounds?.height).toBeGreaterThanOrEqual(44);
     expect(bounds?.width).toBeGreaterThanOrEqual(44);
   }
-  await page.getByRole("link", { name: "Read the practice sheet" }).tap();
-  await expect(
-    page.getByRole("heading", { name: "After the rain" }),
-  ).toBeInViewport();
-  await page
-    .getByRole("navigation", { name: "Primary" })
-    .getByRole("link", { name: "Design system" })
-    .tap();
-  await expect(
-    page.getByRole("heading", { name: "Design system", exact: true }),
-  ).toBeVisible();
-  await page
-    .getByRole("combobox", { name: "Theme" })
-    .selectOption("dark-performance");
-  await page.getByRole("link", { name: "Open the practice study" }).tap();
-  await expect(
-    page.getByRole("list", { name: "Four-bar chord progression" }),
-  ).toBeInViewport();
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-theme",
-    "dark-performance",
+  await page.getByRole("link", { name: /After the Rain/i }).tap();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    /After the Rain/i,
   );
+  await page
+    .getByRole("button", { name: /Show .+ guitar chord/i })
+    .first()
+    .tap();
+  await expect(page.getByRole("dialog")).toBeVisible();
 });
 
 test("the shell reflows in short landscape viewports with display cutouts", async ({
@@ -56,19 +43,19 @@ test("the shell reflows in short landscape viewports with display cutouts", asyn
     .getByRole("banner")
     .getByRole("link", { name: "Riff Union home" });
   const content = page.getByRole("list", {
-    name: "Four-bar chord progression",
+    name: "Songs",
   });
-  const footer = page.getByRole("contentinfo");
+
   for (const element of [
     brand,
     content,
-    footer.getByRole("link", { name: "Design system" }),
+    page.getByRole("button", { name: "Dark mode", exact: true }),
   ]) {
     const rect = await element.boundingBox();
     expect(rect?.x).toBeGreaterThanOrEqual(44);
     expect(rect && rect.x + rect.width).toBeLessThanOrEqual(740 - 44);
   }
-  await expect(footer).toHaveCSS("padding-bottom", "21px");
+  await expect(page.getByRole("banner")).toHaveCSS("padding-top", "8px");
   for (const height of [320, 420]) {
     await page.setViewportSize({ width: 740, height });
     await expect(page.locator("body")).toHaveCSS("min-height", height + "px");

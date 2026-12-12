@@ -1,34 +1,18 @@
 # Architecture
 
-Riff Union starts as one Next.js application with build-time rendering. Both foundation routes share the same layout and design tokens. The app ships HTML for the introductory page, original progression and reference specimens. Browser code handles the user's appearance preference.
+The static App Router export contains the searchable library and a dedicated route for each original arrangement. Song content is authored locally and validated by domain tests. Search and language filters operate in the browser. The reader groups lyric fragments with chord events so text can wrap without losing chord placement. Transposition and guitar voicing selection live outside React. Autoscroll and reading mode are local reader interactions.
 
-## Boundaries in the foundation
-
-| Location                 | Responsibility                                                                   |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| `src/app/`               | Route composition, shared document layout, page metadata and crawl configuration |
-| `src/components/layout/` | Brand, navigation and footer shared between routes                               |
-| `src/components/ui/`     | Semantic primitives and the accessible theme control                             |
-| `src/components/art/`    | Original editorial illustration                                                  |
-| `src/features/practice/` | Practice sheet, original progression and bar-by-bar presentation                 |
-| `src/lib/`               | Small shared policies used by rendering or interactions                          |
-| `src/styles/`            | Global baseline, shared token roles and theme assignments                        |
-| `public/`                | Assets served directly from the same origin                                      |
-| `tests/`                 | Unit and browser checks for implemented behaviors                                |
-
-Keep React rendering separate from persistence and music rules. The current practice preview is a fixed editorial example with no playback clock or theory dependency. Local browser storage holds the appearance choice. No account or backend participates.
-
-## Mobile rendering and verification
-
-The base CSS renders the 320-pixel reading and interaction flow. CSS Modules progressively add wider layouts. Shared tokens define fluid type, spacing, control dimensions and safe-area gutters. The document uses a device-width, zoomable viewport with edge-to-edge inset support and a flexible minimum height based on the dynamic viewport. Content stays in normal document flow as browser chrome changes height. Readable static HTML, a local font subset per script and deferred internal-reference navigation keep the first visit inexpensive.
-
-Playwright exercises the production export with mobile Chromium and WebKit device profiles, a narrow-width boundary, tablet and landscape contexts and a desktop browser. Simulated safe-area fixtures test padding independently of emulators exposing physical cutouts. Release testing on physical devices covers operating-system UI, real touch ergonomics and lower-end hardware.
+Public components consume the same mobile-first semantic tokens and light/dark palettes. The bootstrap applies saved or system appearance before hydration. Split content, musical calculations and playable guitar voicings when adding instruments. The chord preview schedules a short Web Audio strum from the selected guitar frets. Audio starts on user interaction and stops when the shape changes or the dialog closes.
 
 ## Export and indexing
 
 `next build` evaluates routes and writes the static site to `out/`. A static host can serve those files directly. Refreshing content requires a rebuild. A future server-enabled deployment can provide request-time rendering, cookies, server actions, authenticated APIs or incremental revalidation. Introducing one of these features requires changing the output mode, choosing a compatible runtime and testing its caching and authorization behavior. Static hosting has no runtime database connection, server process or image optimization service. [Next.js static export documentation](https://nextjs.org/docs/app/guides/static-exports)
 
-Preview builds opt out of indexing. An approved public release may set `RIFF_PUBLIC_ORIGIN` to the HTTPS origin to emit a public homepage canonical URL, Open Graph URL, WebSite structured data and a sitemap containing the homepage. The design-system reference always has a noindex directive. Robots rules and noindex describe intended crawler behavior. Treat every file in a published export as publicly readable.
+Preview builds opt out of indexing. An approved public release may set `RIFF_PUBLIC_ORIGIN` to the HTTPS origin to emit a public homepage canonical URL, Open Graph URL, WebSite structured data and a sitemap containing the library and the three original arrangements. The prototype song pages are available for review and the development showcase has been removed. Robots rules and noindex describe intended crawler behavior. Treat every file in a published export as publicly readable.
+
+## Accounts
+
+A statically exported account shell uses a browser Supabase client. Supabase Auth verifies credentials and PostgreSQL row-level policies restrict profile data. [Authentication setup and security boundaries](AUTHENTICATION.md)
 
 ## Future music and data boundaries
 

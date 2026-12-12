@@ -1,5 +1,23 @@
 # Changelog
 
+- Added Songs, Academy and Pro navigation and a prominent login/profile link. Academy and Pro have coming-soon pages.
+
+- Added opt-in Supabase authentication, owner-only profiles, email verification and recovery, Google PKCE sign-in, and local authentication integration coverage.
+
+- Audited every guitar shape, reduced the E-root add9 stretch, validated original keys consistently at octave offsets and added both-theme Malayalam reader checks.
+
+- Replaced the centered chord dialog with a compact anchored preview that opens on hover and pins on click, tap or keyboard activation.
+
+- Added hover feedback across the library and reader, and a reduced-motion-aware fade when the chord dialog opens and closes.
+
+- Added alternate guitar shapes and a strummed audio preview to the chord dialog, with chevrons centered beside the diagram and borderless close-icon, Escape and backdrop dismissal.
+
+## Song discovery and guitar reader · 2026-12-08
+
+- Replaced the editorial homepage and showcase with song and artist search, language filters and original English and Malayalam songs.
+- Added a static route per guitar arrangement, lyric-aligned chords, transposition, fingering diagrams, autoscroll and performance mode.
+- Simplified appearance switching to one persistent icon button and revised the typography for reading and playing.
+
 ## 0.1.0 · 2026-12-07
 
 - Established the local Riff Union Play foundation with Next.js static export and a strict TypeScript build.

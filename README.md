@@ -1,8 +1,10 @@
 # Riff Union
 
-United by music. Riff Union Play starts with an original four-bar practice sheet for guitarists and a visual system for a future multilingual music product.
+Search three original English and Malayalam songs, open a guitar arrangement, transpose it and practice with chord diagrams and autoscroll.
 
-The [Milestone 01 engineering report](docs/MILESTONE_01_REPORT.md) records the verification results, mobile test conditions, operating costs and outstanding release checks.
+Review the [pre-merge engineering validation](docs/PREMERGE_VALIDATION.md) and [prototype screenshots](docs/review/song-prototype/README.md).
+
+The historical [Milestone 01 engineering report](docs/MILESTONE_01_REPORT.md) records the verification results, mobile test conditions, operating costs and outstanding release checks.
 
 ## Run locally
 
@@ -16,7 +18,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the homepage](http://localhost:3000/) or [the design-system showcase](http://localhost:3000/design-system/). The practice sheet is readable in the exported HTML. The theme setting uses browser-local storage. The app makes no account, analytics or audio requests.
+Open [the song library](http://localhost:3000/) or [After the Rain](http://localhost:3000/songs/after-the-rain/). The theme setting uses browser-local storage. Song discovery and practice are public. For optional account access, see the [authentication setup, verification and screenshots](docs/AUTHENTICATION.md).
 
 ## Build and verify
 
@@ -39,13 +41,12 @@ Build the base layout at 320 CSS pixels and exercise the primary task by touch b
 
 ## Scope and release
 
-The implemented routes are `/` and `/design-system/`. The foundation includes a keyboard skip link, reusable controls, both editions, a system appearance setting, the illustrated practice sheet and a Malayalam typography specimen. See [product scope](docs/PRODUCT.md) and [milestone criteria](docs/ROADMAP.md) for future work.
+The library lives at `/` and arrangements at `/songs/[slug]/`. Use the sun/moon button to change appearance. See [product scope](docs/PRODUCT.md) and [milestone criteria](docs/ROADMAP.md) for future work.
 
-Local builds and previews block indexing. For an approved public release only, set the bare HTTPS `RIFF_PUBLIC_ORIGIN` at build time, as described in [.env.example](.env.example). This enables homepage indexing, its canonical address, social URL, website structured data and a home-only sitemap. The internal specimen is accessible to anyone with the URL and carries a noindex directive. No hosting account or credentials are required to review the foundation.
+Local builds and previews block indexing. For an approved public release only, set the bare HTTPS `RIFF_PUBLIC_ORIGIN` at build time, as described in [.env.example](.env.example). This enables homepage indexing, its canonical address, social URL, website structured data and a sitemap of the library and cleared arrangements. No hosting account or credentials are required to review the foundation.
 
 ## Engineering references
 
 Read [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [decisions](docs/DECISIONS.md) and [content policy](docs/CONTENT_POLICY.md) before extending the application. The [changelog](CHANGELOG.md) records delivered features.
 
-The only direct production packages are Next.js, React and React DOM (MIT). Development tooling includes TypeScript and Playwright (Apache-2.0), Vitest, ESLint, Prettier and pnpm (MIT), and the axe Playwright integration (MPL-2.0). Fontsource 5.3.1 supplied the two unmodified variable WOFF2 subsets. Their OFL notices ship beside them in [public/fonts](public/fonts/). Package licences remain available with frozen installations.
-# riff-union
+The direct production packages are Next.js, React, React DOM and the Supabase JavaScript client (MIT). Development tooling includes TypeScript and Playwright (Apache-2.0), Vitest, ESLint, Prettier and pnpm (MIT), and the axe Playwright integration (MPL-2.0). Fontsource 5.3.1 supplied the two unmodified variable WOFF2 subsets. Their OFL notices ship beside them in [public/fonts](public/fonts/). Package licences remain available with frozen installations.

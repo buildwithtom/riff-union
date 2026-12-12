@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { ThemeSelect } from "@/components/ui/ThemeSelect";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { AccountLink } from "@/features/auth/AccountLink";
+import { PrimaryNav } from "./PrimaryNav";
 import { Brand } from "./Brand";
 import styles from "./Shell.module.css";
 
@@ -8,15 +9,11 @@ export function SiteHeader() {
     <header className={styles.header}>
       <div className={styles.headerInner}>
         <Brand />
-        <div className={styles.theme}>
-          <ThemeSelect />
+        <PrimaryNav />
+        <div className={styles.actions}>
+          <AccountLink />
+          <ThemeToggle />
         </div>
-        <nav className={styles.nav} aria-label="Primary">
-          <Link href="/#practice">Practice sheet</Link>
-          <Link prefetch={false} href="/design-system/">
-            Design system
-          </Link>
-        </nav>
       </div>
     </header>
   );
