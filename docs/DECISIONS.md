@@ -35,6 +35,7 @@ A server-enabled Next.js deployment could keep session credentials in HttpOnly c
 Use a publishable key, the official JavaScript SDK, fixed same-origin return routes and PKCE for Google. Email confirmation and recovery use single-use verification hashes. The public catalogue stays in source control. [Supabase sessions](https://supabase.com/docs/guides/auth/sessions) · [PostgreSQL authorization](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
 ## Database-backed song publication
+
 Use the existing Next.js runtime in Node server mode. Render current public song HTML, metadata and a paginated discovery query on request. Unpublishing or expiring permission takes effect on the next request. Static generation with rebuild hooks adds publication latency and a deployment dependency. A browser-only shell loses initial song HTML and social metadata. A Node process or compatible serverless deployment adds hosting and database reads. No hosting change is applied by this branch. Use a public key for anonymous server reads and the existing user's session for Studio writes.
 
 Store immutable revisions and rights evidence in a private schema. PostgreSQL serializes changes per arrangement, checks the editor's expected generation and atomically changes the public revision pointer and audit history. Publish a separate, explicit projection of approved fields. Song identity is independent of an instrument arrangement's stable slug. Credit identities can be shared across revisions. A duplicate is another guitar arrangement of the same work.
