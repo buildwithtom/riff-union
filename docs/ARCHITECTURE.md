@@ -1,18 +1,16 @@
 # Architecture
 
-The static App Router export contains the searchable library and a dedicated route for each original arrangement. Song content is authored locally and validated by domain tests. Search and language filters operate in the browser. The reader groups lyric fragments with chord events so text can wrap without losing chord placement. Transposition and guitar voicing selection live outside React. Autoscroll and reading mode are local reader interactions.
+Next.js renders published arrangements and their metadata on request using anonymous Supabase reads. Public discovery queries return bounded pages. A build without a Supabase connection or release origin can demonstrate the three bundled originals. A configured catalogue failure surfaces an error.
 
 Public components consume the same mobile-first semantic tokens and light/dark palettes. The bootstrap applies saved or system appearance before hydration. Split content, musical calculations and playable guitar voicings when adding instruments. The chord preview schedules a short Web Audio strum from the selected guitar frets. Audio starts on user interaction and stops when the shape changes or the dialog closes.
 
-## Export and indexing
+## Runtime and indexing
 
-`next build` evaluates routes and writes the static site to `out/`. A static host can serve those files directly. Refreshing content requires a rebuild. A future server-enabled deployment can provide request-time rendering, cookies, server actions, authenticated APIs or incremental revalidation. Introducing one of these features requires changing the output mode, choosing a compatible runtime and testing its caching and authorization behavior. Static hosting has no runtime database connection, server process or image optimization service. [Next.js static export documentation](https://nextjs.org/docs/app/guides/static-exports)
-
-Preview builds opt out of indexing. An approved public release may set `RIFF_PUBLIC_ORIGIN` to the HTTPS origin to emit a public homepage canonical URL, Open Graph URL, WebSite structured data and a sitemap containing the library and the three original arrangements. The prototype song pages are available for review and the development showcase has been removed. Robots rules and noindex describe intended crawler behavior. Treat every file in a published export as publicly readable.
+A Node-compatible host serves the library, published song routes and current sitemap. Public indexing requires an explicitly approved HTTPS origin. Private Studio pages opt out of indexing. See [Song Studio operations](SONG_STUDIO.md) and [architecture decisions](DECISIONS.md#database-backed-song-publication).
 
 ## Accounts
 
-A statically exported account shell uses a browser Supabase client. Supabase Auth verifies credentials and PostgreSQL row-level policies restrict profile data. [Authentication setup and security boundaries](AUTHENTICATION.md)
+The account shell uses a browser Supabase client. Supabase Auth verifies credentials and PostgreSQL row-level policies restrict profile data. [Authentication setup and security boundaries](AUTHENTICATION.md)
 
 ## Future music and data boundaries
 

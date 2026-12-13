@@ -29,6 +29,7 @@ export function Account() {
 function Profile({ id }: { id: string }) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [admin, setAdmin] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -40,6 +41,9 @@ function Profile({ id }: { id: string }) {
       const client = await getClient();
       const { data, error } = await client.auth.getUser();
       if (error || !data.user || data.user.id !== id) throw error;
+      void client.rpc("studio_is_admin").then(({ data }) => {
+        if (active) setAdmin(data === true);
+      });
       const profile = await client
         .from("profiles")
         .select("display_name")
@@ -100,6 +104,7 @@ function Profile({ id }: { id: string }) {
   }
   return (
     <>
+      {admin && <Link href="/studio/">Open Song Studio</Link>}
       {loaded ? (
         <form method="post" onSubmit={save} className={styles.form}>
           <p className={styles.note}>{email}</p>

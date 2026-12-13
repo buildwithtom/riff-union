@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 2,
   use: { baseURL, trace: "retain-on-failure" },
   webServer: {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
+    command: "next start -H 127.0.0.1 -p 4173",
     url: baseURL,
     reuseExistingServer: false,
     stderr: "ignore",

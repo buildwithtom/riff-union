@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next";
-import { SONGS } from "@/data/songs";
+import { catalogue } from "@/lib/catalogue";
 import { publicOrigin } from "@/lib/publication";
-export const dynamic = "force-static";
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!publicOrigin) return [];
-  return ["/", ...SONGS.map((song) => `/songs/${song.slug}/`)].map((path) => ({
-    url: publicOrigin + path,
-  }));
+  const urls = [{ url: publicOrigin + "/" }];
+  for (let page = 0; ; page++) {
+    const { songs, more } = await catalogue("", "", page);
+    urls.push(
+      ...songs.map((s) => ({ url: publicOrigin + "/songs/" + s.slug + "/" })),
+    );
+    if (!more) return urls;
+  }
 }

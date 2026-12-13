@@ -20,7 +20,11 @@ Use original work created for Riff Union, a work verified as public domain in th
 
 Do not scrape lyrics, chords, tabs, recordings or proprietary data from other platforms. AI transcription, community submission and free access do not establish publication rights. Review playback platform terms for any future embedding or streaming.
 
-## Rights record for future releases
+## Studio publication records
+
+The seed recreates the three prototype arrangements for local review. Confirm the inventory before authorizing production seeding. New catalogue content goes through the [Studio rights and publication workflow](SONG_STUDIO.md#rights-and-publication).
+
+## Rights record for releases
 
 | Record                  | Evidence to keep                                                                                     |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- |

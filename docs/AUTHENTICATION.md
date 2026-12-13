@@ -1,6 +1,6 @@
 # Authentication foundation
 
-The library and chord sheets are public static pages. Email registration, verification, login, logout, Google OAuth, recovery, and an authenticated profile use Supabase. The account page reads the verified email from Auth and lets its owner save a private display name. No personal data is embedded in the export. [Architecture decision](DECISIONS.md#authentication-foundation)
+The library and chord sheets are public server-rendered pages. Email registration, verification, login, logout, Google OAuth, recovery, and an authenticated profile use Supabase. The account page reads the verified email from Auth and lets its owner save a private display name. No personal data is embedded in the account shell. [Architecture decision](DECISIONS.md#authentication-foundation)
 
 ## Configure a project
 
