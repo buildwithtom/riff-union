@@ -32,7 +32,9 @@ export function SongReader({ song }: { song: Song }) {
     ...new Set(
       song.sections.flatMap((section) =>
         section.lines.flatMap((line) =>
-          line.map((segment) => inCurrentKey(segment.chord)),
+          line
+            .filter((segment) => segment.chord)
+            .map((segment) => inCurrentKey(segment.chord)),
         ),
       ),
     ),
@@ -98,7 +100,11 @@ export function SongReader({ song }: { song: Song }) {
       </div>
       <header className={styles.songHeader}>
         <h1 lang={titleLanguage}>{song.title}</h1>
-        <p className={styles.byline}>{song.artist} · Original song</p>
+        <p className={styles.byline}>
+          {song.artist}
+          {song.attribution ? " · " + song.attribution : ""}
+          {song.capo ? " · Capo " + song.capo : ""}
+        </p>
         {!performance && (
           <dl className={styles.facts}>
             <div>
@@ -193,25 +199,29 @@ export function SongReader({ song }: { song: Song }) {
           </h2>
           {!performance && <p className={styles.tuning}>{song.description}</p>}
           {song.sections.map((section, sectionIndex) => (
-            <section key={section.title} className={styles.verse}>
+            <section key={sectionIndex} className={styles.verse}>
               <h3>{section.title}</h3>
               {section.lines.map((line, lineIndex) => (
                 <div className={styles.line} key={lineIndex}>
                   {line.map(({ chord, lyric }, phraseIndex) => {
-                    const name = inCurrentKey(chord);
+                    const name = chord && inCurrentKey(chord);
                     return (
                       <span className={styles.phrase} key={phraseIndex}>
-                        <button
-                          className={styles.inlineChord}
-                          lang="en"
-                          {...triggerProps(
-                            name,
-                            `cue-${sectionIndex}-${lineIndex}-${phraseIndex}`,
-                          )}
-                          aria-label={`Show ${name} guitar chord`}
-                        >
-                          {name}
-                        </button>
+                        {name ? (
+                          <button
+                            className={styles.inlineChord}
+                            lang="en"
+                            {...triggerProps(
+                              name,
+                              `cue-${sectionIndex}-${lineIndex}-${phraseIndex}`,
+                            )}
+                            aria-label={`Show ${name} guitar chord`}
+                          >
+                            {name}
+                          </button>
+                        ) : (
+                          <span aria-hidden="true"> </span>
+                        )}
                         <span lang={titleLanguage} className={styles.lyric}>
                           {lyric}
                         </span>

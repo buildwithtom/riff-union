@@ -12,9 +12,12 @@ export interface Song {
   readonly artist: string;
   readonly key: string;
   readonly bpm: number;
-  readonly meter: "4/4" | "3/4";
+  readonly meter: "4/4" | "3/4" | "2/4" | "6/8" | "12/8";
+  readonly attribution?: string;
+  readonly capo?: number;
+  readonly composer?: string;
   /** Difficulty of the original guitar arrangement. */
-  readonly difficulty: "Beginner" | "Intermediate";
+  readonly difficulty: "Beginner" | "Intermediate" | "Advanced";
   readonly description: string;
   readonly sections: readonly {
     readonly title: string;
