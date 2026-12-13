@@ -247,58 +247,61 @@ function Editor({ initial, copy }: { initial: Draft; copy?: string }) {
       <div className={styles.split} data-preview={preview}>
         <div className={styles.edit}>
           <fieldset disabled={record.archived || buffer !== null}>
-            <legend>Song details</legend>
-            <div className={styles.fields}>
-              {Object.entries(texts).map(([k, label]) => (
-                <label key={k}>
-                  {label}
+            <legend>Arrangement</legend>
+            <details open={!initial.head}>
+              <summary>Song details</summary>
+              <div className={styles.fields}>
+                {Object.entries(texts).map(([k, label]) => (
+                  <label key={k}>
+                    {label}
+                    <input
+                      value={sheet[k as keyof typeof texts]}
+                      onChange={(e) => patch({ [k]: e.target.value })}
+                    />
+                  </label>
+                ))}
+                <label>
+                  Public URL slug
                   <input
-                    value={sheet[k as keyof typeof texts]}
-                    onChange={(e) => patch({ [k]: e.target.value })}
+                    disabled={record.head > 0 || busy}
+                    value={sheet.slug}
+                    onChange={(e) => patch({ slug: e.target.value })}
                   />
                 </label>
-              ))}
-              <label>
-                Public URL slug
-                <input
-                  disabled={record.head > 0 || busy}
-                  value={sheet.slug}
-                  onChange={(e) => patch({ slug: e.target.value })}
-                />
-              </label>
-              <label>
-                Search aliases (comma separated)
-                <input
-                  value={sheet.aliases.join(",")}
-                  onChange={(e) =>
-                    patch({ aliases: e.target.value.split(",") })
-                  }
-                />
-              </label>
-              {Object.entries(choices).map(([k, options]) => (
-                <label key={k}>
-                  {k}
-                  <select
-                    value={sheet[k as keyof typeof choices]}
-                    onChange={(e) => patch({ [k]: e.target.value })}
-                  >
-                    {[...new Set(options)].map((o) => (
-                      <option key={o}>{o}</option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-              {(["capo", "bpm"] as const).map((k) => (
-                <label key={k}>
-                  {k.toUpperCase()}
+                <label>
+                  Search aliases (comma separated)
                   <input
-                    type="number"
-                    value={sheet[k]}
-                    onChange={(e) => patch({ [k]: Number(e.target.value) })}
+                    value={sheet.aliases.join(",")}
+                    onChange={(e) =>
+                      patch({ aliases: e.target.value.split(",") })
+                    }
                   />
                 </label>
-              ))}
-            </div>
+                {Object.entries(choices).map(([k, options]) => (
+                  <label key={k}>
+                    {k[0]!.toUpperCase() + k.slice(1)}
+                    <select
+                      value={sheet[k as keyof typeof choices]}
+                      onChange={(e) => patch({ [k]: e.target.value })}
+                    >
+                      {[...new Set(options)].map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+                {(["capo", "bpm"] as const).map((k) => (
+                  <label key={k}>
+                    {k.toUpperCase()}
+                    <input
+                      type="number"
+                      value={sheet[k]}
+                      onChange={(e) => patch({ [k]: Number(e.target.value) })}
+                    />
+                  </label>
+                ))}
+              </div>
+            </details>
             <h2>Lyrics &amp; chords</h2>
             <Lyrics
               sections={sheet.sections}
@@ -315,6 +318,7 @@ function Editor({ initial, copy }: { initial: Draft; copy?: string }) {
               <label>
                 ChordPro source
                 <textarea
+                  aria-label="ChordPro source"
                   rows={12}
                   value={buffer}
                   onChange={(e) => setBuffer(e.target.value)}

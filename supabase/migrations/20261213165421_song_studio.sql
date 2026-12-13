@@ -116,7 +116,7 @@ create view public.published_arrangements with (security_barrier=true) as
  lower(normalize(concat_ws(' ',d.document->>'title',d.document->>'artist',d.document->>'composer',d.document->>'transliteration',
  array_to_string(array(select jsonb_array_elements_text(d.document->'aliases')),' ')),NFKC)) as keywords
  from studio.arrangements a join studio.documents d on d.arrangement_id=a.id and d.revision=a.published
- where not a.archived and (d.rights->>'expiry'='' or (d.rights->>'expiry')::date>=current_date);
+ where not a.archived and (d.rights->>'expiry'='' or nullif(d.rights->>'expiry','')::date>=current_date);
 revoke all on public.published_arrangements from public, anon, authenticated;
 grant select on public.published_arrangements to anon, authenticated;
 
@@ -128,11 +128,15 @@ returns setof jsonb language sql stable security invoker set search_path='' as $
  order by summary->>'title',slug limit 25 offset greatest(0,least(page_num,100000))*24
 $$;
 
-create function public.studio_list() returns setof jsonb language plpgsql stable security definer set search_path='' as $$
+create function public.studio_list(q text default '', state text default '', lang text default '', credit text default '', page_num integer default 0) returns setof jsonb language plpgsql stable security definer set search_path='' as $$
 begin perform studio.guard();
  return query select jsonb_build_object('id',a.id,'songId',a.song_id,'slug',a.slug,'generation',a.generation,'head',a.head,'published',a.published,'archived',a.archived,
  'title',d.document->>'title','artist',d.document->>'artist','language',d.document->>'language','modified',a.modified_at)
- from studio.arrangements a join studio.documents d on d.arrangement_id=a.id and d.revision=a.head order by a.modified_at desc,a.id;
+ from studio.arrangements a join studio.documents d on d.arrangement_id=a.id and d.revision=a.head where (lang='' or d.document->>'language'=lang)
+ and (credit='' or strpos(lower(d.document->>'artist'),lower(left(credit,240)))>0)
+ and (state='' or state=case when a.archived then 'Archived' when a.published is null then 'Draft' when a.published=a.head then 'Published' else 'Unpublished changes' end)
+ and strpos(lower(normalize(concat_ws(' ',d.document->>'title',d.document->>'artist',a.slug,d.document->>'transliteration'),NFKC)),lower(normalize(trim(left(q,240)),NFKC)))>0
+ order by a.modified_at desc,a.id limit 25 offset greatest(0,least(page_num,100000))*24;
 end $$;
 create function public.studio_read(target uuid, version_num integer default null) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare result jsonb;
@@ -175,6 +179,6 @@ begin
  return public.studio_read(target);
 end $$;
 revoke all on all functions in schema studio from public,anon,authenticated;
-revoke all on function public.studio_is_admin(),public.studio_list(),public.studio_read(uuid,integer),public.studio_save(uuid,integer,text,jsonb,jsonb,uuid),public.studio_transition(uuid,integer,text) from public,anon,authenticated;
-grant execute on function public.studio_is_admin(),public.studio_list(),public.studio_read(uuid,integer),public.studio_save(uuid,integer,text,jsonb,jsonb,uuid),public.studio_transition(uuid,integer,text) to authenticated;
+revoke all on function public.studio_is_admin(),public.studio_list(text,text,text,text,integer),public.studio_read(uuid,integer),public.studio_save(uuid,integer,text,jsonb,jsonb,uuid),public.studio_transition(uuid,integer,text) from public,anon,authenticated;
+grant execute on function public.studio_is_admin(),public.studio_list(text,text,text,text,integer),public.studio_read(uuid,integer),public.studio_save(uuid,integer,text,jsonb,jsonb,uuid),public.studio_transition(uuid,integer,text) to authenticated;
 commit;

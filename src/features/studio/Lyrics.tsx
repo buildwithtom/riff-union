@@ -144,6 +144,10 @@ function LineEditor({
       <label>
         Lyrics
         <textarea
+          aria-label="Lyrics"
+          onBlur={(e) => {
+            caret.current = e.currentTarget.selectionStart;
+          }}
           rows={4}
           value={text}
           onSelect={(e) => {

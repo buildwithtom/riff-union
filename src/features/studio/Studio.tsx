@@ -55,11 +55,32 @@ function Dashboard() {
     [status, setStatus] = useState(""),
     [language, setLanguage] = useState(""),
     [artist, setArtist] = useState("");
+  const [page, setPage] = useState(0);
   useEffect(() => {
-    rpc<Listing[]>("studio_list")
-      .then(setRows)
-      .catch((e) => setError(e.message));
-  }, []);
+    let active = true;
+    const timer = setTimeout(() => {
+      rpc<Listing[]>("studio_list", {
+        q: query,
+        state: status,
+        lang: language,
+        credit: artist,
+        page_num: page,
+      })
+        .then((result) => {
+          if (active) {
+            setRows(result);
+            setError("");
+          }
+        })
+        .catch((e) => {
+          if (active) setError(e.message);
+        });
+    }, 120);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [query, status, language, artist, page]);
   const filters = [
     {
       name: "Status",
@@ -73,24 +94,8 @@ function Dashboard() {
       set: setLanguage,
       options: ["English", "Malayalam"],
     },
-    {
-      name: "Artist",
-      value: artist,
-      set: setArtist,
-      options: [...new Set(rows?.map((r) => r.artist))].filter(Boolean),
-    },
   ];
-  const visible = rows?.filter(
-    (r) =>
-      (!status || publicationState(r) === status) &&
-      (!language || r.language === language) &&
-      (!artist || r.artist === artist) &&
-      [r.title, r.artist, r.slug]
-        .join(" ")
-        .normalize("NFKC")
-        .toLowerCase()
-        .includes(query.normalize("NFKC").trim().toLowerCase()),
-  );
+  const visible = rows?.slice(0, 24);
   return (
     <>
       <header>
@@ -104,13 +109,32 @@ function Dashboard() {
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(0);
+            }}
+          />
+        </label>
+        <label>
+          Artist
+          <input
+            value={artist}
+            onChange={(e) => {
+              setArtist(e.target.value);
+              setPage(0);
+            }}
           />
         </label>
         {filters.map((f) => (
           <label key={f.name}>
             {f.name}
-            <select value={f.value} onChange={(e) => f.set(e.target.value)}>
+            <select
+              value={f.value}
+              onChange={(e) => {
+                f.set(e.target.value);
+                setPage(0);
+              }}
+            >
               <option value="">All</option>
               {f.options.map((s) => (
                 <option key={s}>{s}</option>
@@ -145,6 +169,12 @@ function Dashboard() {
             </li>
           ))}
         </ul>
+      )}
+      {page > 0 && (
+        <button onClick={() => setPage(page - 1)}>Previous page</button>
+      )}
+      {rows && rows.length > 24 && (
+        <button onClick={() => setPage(page + 1)}>Next page</button>
       )}
     </>
   );

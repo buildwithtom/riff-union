@@ -105,6 +105,7 @@ const escaped = (s: string) =>
     (c) => "\\" + (c === "\n" ? "n" : c === "\r" ? "r" : c),
   );
 function unescape(s: string) {
+  if (/\\(?![nr\\[\]{}])/.test(s)) throw Error("Unsupported metadata escape.");
   return s.replace(/\\(.)/g, (_, c) =>
     c === "n" ? "\n" : c === "r" ? "\r" : c,
   );

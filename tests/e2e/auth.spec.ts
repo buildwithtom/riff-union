@@ -58,3 +58,17 @@ test("public auth forms support autofill, password visibility, validation and re
   );
   await expect(page).toHaveURL(/\/auth\/callback\/$/);
 });
+
+test("Studio requires login before showing any editor or catalogue data", async ({
+  page,
+}) => {
+  for (const route of ["/studio/", "/studio/edit/"]) {
+    await page.goto(route);
+    await expect(
+      page.getByRole("link", { name: "Log in to Song Studio" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Publish", exact: true }),
+    ).toHaveCount(0);
+  }
+});
