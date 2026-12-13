@@ -220,7 +220,7 @@ export function SongReader({ song }: { song: Song }) {
                             {name}
                           </button>
                         ) : (
-                          <span aria-hidden="true"> </span>
+                          <span aria-hidden="true">&nbsp;</span>
                         )}
                         <span lang={titleLanguage} className={styles.lyric}>
                           {lyric}
