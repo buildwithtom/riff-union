@@ -1,16 +1,55 @@
 "use client";
 
+import { PopularSongs } from "./PopularSongs";
 import Link from "next/link";
-import { useState } from "react";
-import { filterSongs, type LanguageFilter, type SongSummary } from "./search";
+import { useState, useEffect } from "react";
+import { type LanguageFilter, type SongSummary } from "./search";
 import styles from "./SongLibrary.module.css";
 
 const LANGUAGES = ["All languages", "English", "Malayalam"] as const;
 
-export function SongLibrary({ songs }: { songs: readonly SongSummary[] }) {
+export function SongLibrary({
+  initial,
+}: {
+  initial: { songs: SongSummary[]; more: boolean };
+}) {
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState<LanguageFilter>("All languages");
-  const matches = filterSongs(songs, query, language);
+  const [page, setPage] = useState(0);
+  const [result, setResult] = useState(initial);
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setStatus("Searching…");
+      try {
+        const params = new URLSearchParams({
+          q: query,
+          lang: language === "All languages" ? "" : language,
+          page: String(page),
+        });
+        const response = await fetch("/api/catalogue/?" + params, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (!controller.signal.aborted) {
+          setResult(data);
+          setStatus("");
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setResult({ songs: [], more: false });
+          setStatus("Unable to load songs.");
+        }
+      }
+    }, 160);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, language, page]);
+  const matches = result.songs;
   return (
     <>
       <search aria-label="Song discovery" className={styles.searchArea}>
@@ -33,7 +72,10 @@ export function SongLibrary({ songs }: { songs: readonly SongSummary[] }) {
             placeholder="Search songs and artists"
             autoComplete="off"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(0);
+            }}
           />
         </label>
         <div
@@ -46,13 +88,17 @@ export function SongLibrary({ songs }: { songs: readonly SongSummary[] }) {
               type="button"
               aria-pressed={language === option}
               key={option}
-              onClick={() => setLanguage(option)}
+              onClick={() => {
+                setLanguage(option);
+                setPage(0);
+              }}
             >
               {option}
             </button>
           ))}
         </div>
       </search>
+      {!query.trim() && page === 0 && <PopularSongs language={language} />}
       <section
         aria-labelledby="arrangements-heading"
         className={styles.results}
@@ -60,7 +106,8 @@ export function SongLibrary({ songs }: { songs: readonly SongSummary[] }) {
         <header className={styles.resultsHeader}>
           <h2 id="arrangements-heading">Guitar arrangements</h2>
           <p role="status">
-            {matches.length} {matches.length === 1 ? "song" : "songs"}
+            {status ||
+              matches.length + " " + (matches.length === 1 ? "song" : "songs")}
           </p>
         </header>
         {matches.length > 0 ? (
@@ -123,6 +170,12 @@ export function SongLibrary({ songs }: { songs: readonly SongSummary[] }) {
               Reset filters
             </button>
           </div>
+        )}
+        {page > 0 && (
+          <button onClick={() => setPage(page - 1)}>Previous page</button>
+        )}
+        {result.more && (
+          <button onClick={() => setPage(page + 1)}>Next page</button>
         )}
       </section>
     </>

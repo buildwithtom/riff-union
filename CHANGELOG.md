@@ -1,5 +1,15 @@
 # Changelog
 
+## Popular songs
+
+- Added up to ten ranked songs on the library homepage, with language filters, period selection and movement indicators.
+- Added private deduplication receipts and hourly engagement totals for public song pages.
+
+## Milestone 04 · Song Studio
+
+- Added authenticated administrator authoring, ChordPro import/export, visual lyric cues, revision recovery and rights-checked publication.
+- Moved public song URLs, metadata, search and sitemap to request-time catalogue reads and preserved the three original arrangements.
+
 - Added Songs, Academy and Pro navigation and a prominent login/profile link. Academy and Pro have coming-soon pages.
 
 - Added opt-in Supabase authentication, owner-only profiles, email verification and recovery, Google PKCE sign-in, and local authentication integration coverage.

@@ -11,7 +11,6 @@ const config: NextConfig = {
     RIFF_BROWSER_PUBLISHABLE_KEY: auth.key,
     RIFF_BROWSER_GOOGLE: String(auth.google),
   },
-  output: "export",
   trailingSlash: true,
   poweredByHeader: false,
   devIndicators: false,

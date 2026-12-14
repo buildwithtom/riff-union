@@ -1,12 +1,13 @@
-import { SONGS } from "@/data/songs";
+import { catalogue } from "@/lib/catalogue";
+export const dynamic = "force-dynamic";
 import { SongLibrary } from "@/features/discovery/SongLibrary";
-import { summarizeSong } from "@/features/discovery/search";
+
 import { homeMetadata, websiteSchema } from "@/lib/home-metadata";
 import styles from "./Home.module.css";
 
 export const metadata = homeMetadata;
 
-export default function Home() {
+export default async function Home() {
   return (
     <div className={styles.library}>
       {websiteSchema && (
@@ -16,7 +17,7 @@ export default function Home() {
         />
       )}
       <h1>Song library</h1>
-      <SongLibrary songs={SONGS.map(summarizeSong)} />
+      <SongLibrary initial={await catalogue()} />
     </div>
   );
 }

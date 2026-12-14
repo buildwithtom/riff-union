@@ -1,6 +1,6 @@
 # Riff Union
 
-Search three original English and Malayalam songs, open a guitar arrangement, transpose it and practice with chord diagrams and autoscroll.
+Search published English and Malayalam songs, open a guitar arrangement, transpose it and practice with chord diagrams and autoscroll.
 
 Review the [pre-merge engineering validation](docs/PREMERGE_VALIDATION.md) and [prototype screenshots](docs/review/song-prototype/README.md).
 
@@ -8,7 +8,7 @@ The historical [Milestone 01 engineering report](docs/MILESTONE_01_REPORT.md) re
 
 ## Run locally
 
-Use Node 24.23.0 (pinned in `.nvmrc`), pnpm 12.26.0 and Python 3 for the local static preview and end-to-end test server. With nvm and the Node distribution's Corepack installed:
+Use Node 24.23.0 (pinned in `.nvmrc`), pnpm 12.26.0. With nvm and the Node distribution's Corepack installed:
 
 ```sh
 nvm install
@@ -33,7 +33,7 @@ pnpm test:e2e
 pnpm preview
 ```
 
-`pnpm format` applies Prettier. On Linux, Playwright can install its OS dependencies with `pnpm exec playwright install --with-deps chromium webkit`. Tests launch their own loopback server for `out/` on port 4173. Stop a running preview before starting them. After testing, `pnpm preview` serves the same files at [127.0.0.1:4173](http://127.0.0.1:4173/). Python and Node are development tools. The exported files can be served by a static web host.
+`pnpm format` applies Prettier. On Linux, Playwright can install its OS dependencies with `pnpm exec playwright install --with-deps chromium webkit`. Tests launch a Next.js production server on port 4173. Stop a running preview before starting them. After testing, `pnpm preview` serves the production build at [127.0.0.1:4173](http://127.0.0.1:4173/). Production requires a Next.js-compatible runtime. See [Song Studio setup and publishing](docs/SONG_STUDIO.md).
 
 ## Mobile-first verification
 
@@ -44,6 +44,10 @@ Build the base layout at 320 CSS pixels and exercise the primary task by touch b
 The library lives at `/` and arrangements at `/songs/[slug]/`. Use the sun/moon button to change appearance. See [product scope](docs/PRODUCT.md) and [milestone criteria](docs/ROADMAP.md) for future work.
 
 Local builds and previews block indexing. For an approved public release only, set the bare HTTPS `RIFF_PUBLIC_ORIGIN` at build time, as described in [.env.example](.env.example). This enables homepage indexing, its canonical address, social URL, website structured data and a sitemap of the library and cleared arrangements. No hosting account or credentials are required to review the foundation.
+
+## Popular songs
+
+Apply the [popularity migration](supabase/migrations/20261214000100_popular_songs.sql) after Song Studio on a disposable local Supabase instance. With Supabase configured, open a published song and revisit the library to see the ranking. Allow up to 30 seconds for cached results to refresh. The unconfigured demo displays an empty chart. See [scoring and privacy](docs/ARCHITECTURE.md#popular-songs).
 
 ## Engineering references
 

@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
+    "preview": "next start -H 127.0.0.1 -p 4173",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
