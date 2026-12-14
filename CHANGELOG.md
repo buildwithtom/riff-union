@@ -1,5 +1,10 @@
 # Changelog
 
+## Popular songs
+
+- Added up to ten ranked songs on the library homepage, with language filters, period selection and movement indicators.
+- Added private deduplication receipts and hourly engagement totals for public song pages.
+
 ## Milestone 04 · Song Studio
 
 - Added authenticated administrator authoring, ChordPro import/export, visual lyric cues, revision recovery and rights-checked publication.

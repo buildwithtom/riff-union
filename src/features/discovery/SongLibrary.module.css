@@ -221,3 +221,95 @@
     border-color: var(--color-text-primary);
   }
 }
+.chartHeader,
+.periods {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chartHeader {
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.chartHeader h2 {
+  font-size: var(--font-size-lead);
+  letter-spacing: -0.025em;
+}
+.periods button {
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-text-secondary);
+  min-height: var(--target-size);
+  min-width: var(--target-size);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding-inline: var(--space-2);
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-semibold);
+}
+.periods button[aria-pressed="true"] {
+  color: var(--color-brand);
+  border-color: currentColor;
+}
+.ranked {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2ch 2rem minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  text-decoration: none;
+}
+.rank {
+  color: var(--color-brand);
+  font-size: var(--font-size-lead);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  justify-self: center;
+}
+.movement,
+.chartLanguage,
+.quiet {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+.movement {
+  text-align: center;
+}
+.chartLanguage {
+  display: none;
+}
+.ranked .identity {
+  grid-area: auto;
+}
+.quiet {
+  border-block: var(--border-rule);
+  padding-block: var(--space-4);
+}
+@media (min-width: 42rem) {
+  .ranked {
+    grid-template-columns: 3ch 3rem minmax(0, 1fr) minmax(7rem, 0.3fr) 6rem;
+    padding-inline: var(--space-2);
+    gap: var(--space-4);
+  }
+  .chartLanguage {
+    display: block;
+  }
+  .ranked .tonic {
+    text-align: right;
+  }
+}
+@media (hover: hover) {
+  .ranked:hover .title,
+  .periods button:hover {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ranked .title,
+  .periods button {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+}

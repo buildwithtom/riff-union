@@ -1,5 +1,6 @@
 "use client";
 
+import { PopularSongs } from "./PopularSongs";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { type LanguageFilter, type SongSummary } from "./search";
@@ -97,6 +98,7 @@ export function SongLibrary({
           ))}
         </div>
       </search>
+      {!query.trim() && page === 0 && <PopularSongs language={language} />}
       <section
         aria-labelledby="arrangements-heading"
         className={styles.results}

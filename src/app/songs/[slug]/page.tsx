@@ -1,3 +1,4 @@
+import { ReadingActivity } from "@/features/discovery/ReadingActivity";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { publishedSong } from "@/lib/catalogue";
@@ -38,5 +39,10 @@ export default async function SongPage({ params }: SongRoute) {
   const { slug } = await params;
   const song = await publishedSong(slug);
   if (!song) notFound();
-  return <SongReader key={song.slug} song={song} />;
+  return (
+    <>
+      <ReadingActivity slug={song.slug} />
+      <SongReader key={song.slug} song={song} />
+    </>
+  );
 }

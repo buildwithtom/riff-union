@@ -45,6 +45,10 @@ The library lives at `/` and arrangements at `/songs/[slug]/`. Use the sun/moon 
 
 Local builds and previews block indexing. For an approved public release only, set the bare HTTPS `RIFF_PUBLIC_ORIGIN` at build time, as described in [.env.example](.env.example). This enables homepage indexing, its canonical address, social URL, website structured data and a sitemap of the library and cleared arrangements. No hosting account or credentials are required to review the foundation.
 
+## Popular songs
+
+Apply the [popularity migration](supabase/migrations/20261214000100_popular_songs.sql) after Song Studio on a disposable local Supabase instance. With Supabase configured, open a published song and revisit the library to see the ranking. Allow up to 30 seconds for cached results to refresh. The unconfigured demo displays an empty chart. See [scoring and privacy](docs/ARCHITECTURE.md#popular-songs).
+
 ## Engineering references
 
 Read [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [decisions](docs/DECISIONS.md) and [content policy](docs/CONTENT_POLICY.md) before extending the application. The [changelog](CHANGELOG.md) records delivered features.

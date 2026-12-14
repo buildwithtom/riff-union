@@ -56,3 +56,8 @@ export const publishedSong = cache(
     return rows[0]?.sheet;
   },
 );
+
+export function popularSongs(period: string, lang: string) {
+  if (!url) return [];
+  return request("rpc/popular_songs", { period, lang });
+}
